@@ -31,8 +31,9 @@ PUBLIC_DIR = ROOT / "site" / "public"
 VIEWS = [(k.replace("_", "-"), url, label) for _, items in NAV_GROUPS for k, url, label, _ in items]
 SCRIPTS = {"overview": "overview.js", "cells": "cells.js", "models": "models.js", "second-life": "second_life.js",
            "passports": "passports.js", "hardware": "hardware.js", "reports": "reports.js",
-           "assess": "assess.js", "network": "network.js", "api": "apidocs.js"}
-SAMPLES = {"sample_fleet_12_cells_synthetic.csv": (2.5, "other"), "sample_single_cell_nasa_B0005.csv": (2.0, "nasa")}
+           "assess": "assess.js", "network": ["network.js", "ecosystem.js"], "api": "apidocs.js"}
+SAMPLES = {"sample_fleet_12_cells_synthetic.csv": (2.5, "other"), "sample_single_cell_nasa_B0005.csv": (2.0, "nasa"),
+           "sample_laptop_battery_report.html": (0.0, "other")}
 REPORTS = ROOT / "docs" / "reports"
 
 # single-page navigation instead of separate URLs
@@ -69,7 +70,7 @@ def capture(client) -> dict:
     conn.close()
     for url in ["/api/summary", "/api/fleet", "/api/models", "/api/second-life", "/api/passports", "/api/attacks",
                 "/api/hardware", "/api/reports", "/api/v1/openapi.json", "/api/v1/health", "/api/v1/auth/roles",
-                "/api/v1/network", "/api/v1/explain"]:
+                "/api/v1/network", "/api/v1/network/ecosystem", "/api/v1/explain"]:
         get[url] = client.get(url, headers=hdr).get_json()
     get["/api/passports"] = [p for p in get["/api/passports"] if p["origin"] != "upload"]
     samples = {name: analysis.analyse_only((ROOT / "data" / "samples" / name).read_bytes(), name, rated, prof)
@@ -111,14 +112,20 @@ def sidebar() -> str:
 
 
 def page_script(name: str) -> str:
-    src = (STATIC / "js" / SCRIPTS[name]).read_text()
-    for old, new in PATCHES.get(SCRIPTS[name], []):
-        if old not in src:
-            raise SystemExit(f"patch target not found in {SCRIPTS[name]}: {old}")
-        src = src.replace(old, new)
-    body = src.strip()
-    assert body.startswith("(async () => {") and body.endswith("})();"), name
-    return f'APP.register("{name}", async () => {{{body[len("(async () => {"):-len("})();")]}}});'
+    files = SCRIPTS[name] if isinstance(SCRIPTS[name], list) else [SCRIPTS[name]]
+    parts = []
+    for fname in files:
+        src = (STATIC / "js" / fname).read_text()
+        for old, new in PATCHES.get(fname, []):
+            if old not in src:
+                raise SystemExit(f"patch target not found in {fname}: {old}")
+            src = src.replace(old, new)
+        body = src.strip()
+        assert body.startswith("(async () => {") and body.endswith("})();"), fname
+        parts.append(body[:-1])          # "(async () => {...})()" without the final semicolon
+    if len(parts) == 1:
+        return f'APP.register("{name}", async () => {{{parts[0][len("(async () => {"):-len("})()")]}}});'
+    return f'APP.register("{name}", async () => {{ await Promise.all([{", ".join(parts)}]); }});'
 
 
 def build() -> Path:

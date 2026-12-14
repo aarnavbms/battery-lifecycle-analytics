@@ -18,6 +18,10 @@ Version 1.1 makes it a software platform: a **database**, a documented **REST AP
 
 It is built on **8 real cells** from NASA PCoE and CALCE CS2, **4,631 charge-discharge cycles**.
 
+## New in version 1.2
+- **Ecosystem-scale network analysis (simulated):** 81 actors in five regions, 3,000 batteries, 21,743 signed hand-offs. Louvain communities (modularity 0.47), strength distribution, Burt's structural holes, assortativity, and resilience to random failure versus targeted attack. See the Network page.
+- **A real battery:** upload the report any Windows laptop writes (`powercfg /batteryreport /output battery-report.html`) on the Assess page to grade the laptop's battery and issue it a passport. It runs in your browser on this site.
+
 ## Results (on cells the models never saw)
 
 | Task | NASA PCoE | CALCE CS2 |

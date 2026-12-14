@@ -8,6 +8,8 @@
     python -m batterylife db                 rebuild the API database from the result files
     python -m batterylife explain            compute which signals the SOH models rely on
     python -m batterylife serve [--port N]   start the website and REST API
+    python -m batterylife ecosystem [--batteries N] [--seed S]   simulate and analyse the ecosystem network
+    python -m batterylife battery-report REPORT.html   grade a laptop battery from a Windows battery report
 """
 from __future__ import annotations
 
@@ -96,6 +98,31 @@ def cmd_explain(a):
     print("wrote", explain.OUT)
 
 
+def cmd_ecosystem(a):
+    from .service import ecosystem
+    r = ecosystem.run(a.batteries, a.seed)
+    s, f = r["stats"], r["findings"]
+    print(f"{s['actors']} actors, {s['links']} links, {s['handoffs']} hand-offs from {s['batteries']} batteries")
+    print(f"density {s['density']}, reciprocity {s['reciprocity']}, clustering {s['clustering']}, "
+          f"average path {s['avg_path']}, diameter {s['diameter']}")
+    print(f"strength Gini {s['strength_gini']}, top 10% of actors hold {s['top10_share']:.0%} of hand-offs")
+    print(f"{s['communities']} communities (Louvain), modularity {s['modularity_louvain']}; "
+          f"NMI with regions {s['nmi_region']}, with roles {s['nmi_role']}")
+    print(f"assortativity: region {s['assortativity_region']}, role {s['assortativity_role']}")
+    print(f"broker: {f['broker']} ({f['broker_role']}), betweenness {f['broker_betweenness']}")
+    print(f"lowest constraint (structural holes): {f['structural_hole']}, constraint {f['structural_hole_constraint']}")
+    print(f"leakage to informal collectors: {f['leakage_share']:.1%} of batteries")
+    print(f"without the broker, {f['without_broker']['reach']:.0%} of batteries can still reach a formal recycler; "
+          f"without all {f['without_assessors']['removed']} assessors, {f['without_assessors']['reach']:.0%}")
+    print("wrote", ecosystem.OUT)
+
+
+def cmd_battery_report(a):
+    from .service import battery_report
+    rep = battery_report.parse(open(a.path, "rb").read())
+    print(json.dumps(battery_report.summary(rep, a.voltage), indent=2))
+
+
 def cmd_serve(a):
     import os
     import runpy
@@ -133,6 +160,14 @@ def main(argv=None):
     d.add_argument("--reset", action="store_true", help="delete the database first (drops uploads and the audit log)")
     d.set_defaults(f=cmd_db)
     sub.add_parser("explain", help="permutation importance of the SOH models").set_defaults(f=cmd_explain)
+    e = sub.add_parser("ecosystem", help="simulate and analyse the ecosystem-scale passport network")
+    e.add_argument("--batteries", type=int, default=3000)
+    e.add_argument("--seed", type=int, default=7)
+    e.set_defaults(f=cmd_ecosystem)
+    br = sub.add_parser("battery-report", help="grade a laptop battery from a Windows battery report (powercfg /batteryreport)")
+    br.add_argument("path")
+    br.add_argument("--voltage", type=float, default=None, help="nominal pack voltage, V (default 11.4)")
+    br.set_defaults(f=cmd_battery_report)
     sv = sub.add_parser("serve", help="start the website and REST API")
     sv.add_argument("--port", type=int, default=8050)
     sv.set_defaults(f=cmd_serve)

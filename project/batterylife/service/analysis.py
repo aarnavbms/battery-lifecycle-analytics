@@ -37,6 +37,7 @@ from ..lifecycle.sustainability import value
 from ..models import soh as soh_model
 from ..models.rul import fade_model_rul, linear_trend_rul
 from ..passport import store
+from . import battery_report
 from ..passport.ledger import Passport, verify
 from . import CTX, db
 
@@ -139,7 +140,7 @@ def _round(x, nd=4):
     return None if x is None or not np.isfinite(x) else round(float(x), nd)
 
 
-def analyse_cell(g: pd.DataFrame, rated_ah: float, profile: str) -> dict:
+def analyse_cell(g: pd.DataFrame, rated_ah: float, profile: str, window: int = 9) -> dict:
     cid = str(g["cell_id"].iloc[0])
     g = g.dropna(subset=["cycle"]).sort_values("cycle").drop_duplicates("cycle", keep="last").reset_index(drop=True)
     notes: list[str] = []
@@ -176,7 +177,7 @@ def analyse_cell(g: pd.DataFrame, rated_ah: float, profile: str) -> dict:
                               "check the rated capacity")
         flags = clean_capacity(g) if len(g) >= 11 else pd.Series(False, index=g.index)
         clean = g["soh"].mask(flags).interpolate(limit_direction="both")
-        smooth = clean.rolling(9, center=True, min_periods=1).median()
+        smooth = clean.rolling(window, center=True, min_periods=1).median()
         resid = (clean - smooth).to_numpy()
         noise = 1.4826 * float(np.median(np.abs(resid - np.median(resid)))) if len(g) >= 5 else 0.0
         half = max(0.01, 1.96 * noise)
@@ -319,19 +320,57 @@ def issue_passport(res: dict, upload_id: str, filename: str, profile: str, reg) 
 GRADE_RANK = {"A": 0, "B": 1, "C": 2, "D": 3}
 
 
+REPORT_HALFWIDTH = 0.03                     # battery-report capacities come from the laptop's fuel gauge
+
+
+def _from_report(raw: bytes, rated_ah, profile: str):
+    """A Windows battery report (HTML) becomes upload rows; anything else passes through unchanged."""
+    if not battery_report.looks_like_report(raw):
+        return raw, rated_ah, profile, None
+    try:
+        rep = battery_report.parse(raw)
+    except battery_report.ReportError as e:
+        raise UploadError(str(e))
+    csv, rated, notes = battery_report.to_csv(rep)
+    meta = {"name": rep["name"], "manufacturer": rep["manufacturer"], "chemistry": rep["chemistry"],
+            "design_mwh": rep["design_mwh"], "full_charge_mwh": rep["full_mwh"], "cycle_count": rep["cycle_count"],
+            "periods": len(rep["history"]), "voltage": battery_report.DEFAULT_VOLTAGE, "notes": notes}
+    return csv, round(rated, 4), "other", meta
+
+
+def _apply_report(results: list, meta: dict | None) -> None:
+    if not meta:
+        return
+    for r in results:
+        r["notes"] = meta["notes"] + r["notes"] + [
+            f"The laptop's own full-charge estimate can be off by a few percent, so the health range is ±{REPORT_HALFWIDTH:.0%}."]
+        r["source"] = "Windows battery report"
+        r["soh_lo"], r["soh_hi"] = _round(r["soh"] - REPORT_HALFWIDTH), _round(r["soh"] + REPORT_HALFWIDTH)
+        if not meta["cycle_count"]:            # no cycle axis: grade on health only
+            r["rul"] = {}
+        left = (r["rul"].get("to_60") or {}).get("cycles")
+        left_lo = (r["rul"].get("to_60") or {}).get("lo")
+        a = assess(r["soh"], r["soh_lo"], None, left, left_lo)
+        r.update(grade=a.grade, application=a.application, confidence=a.confidence,
+                 recommendation=a.recommendation, reasons=a.reasons, grade_at_lower_bound=a.grade_at_lower_bound,
+                 service_years=a.service_years, stage=lifecycle_stage(r["soh"]))
+
+
 def analyse_only(raw: bytes, filename: str, rated_ah: float, profile: str = "other") -> dict:
     """Same result as analyse_upload, but nothing is stored and no passport is issued."""
+    raw, rated_ah, profile, report = _from_report(raw, rated_ah, profile)
     df = parse_csv(raw)
     results, failed = [], []
     for cid, g in df.groupby("cell_id", sort=False):
         try:
-            r = analyse_cell(g, float(rated_ah), profile)
+            r = analyse_cell(g, float(rated_ah), profile, 1 if report else 9)
             r.pop("_frame")
             results.append(r)
         except UploadError as e:
             failed.append({"cell_id": str(cid), "problem": str(e)})
     if not results:
         raise UploadError("No battery in the file could be analysed.")
+    _apply_report(results, report)
     results.sort(key=lambda r: (GRADE_RANK[r["grade"]], -r["soh"]))
     for k, r in enumerate(results, 1):
         r["rank"] = k
@@ -339,11 +378,13 @@ def analyse_only(raw: bytes, filename: str, rated_ah: float, profile: str = "oth
             "rated_capacity_ah": float(rated_ah), "batteries": len(results), "rows": int(len(df)),
             "grades": {g: sum(r["grade"] == g for r in results) for g in "ABCD"},
             "low_confidence": sum(r["confidence"] == "low" for r in results),
-            "mean_soh": _round(float(np.mean([r["soh"] for r in results]))), "results": results, "failed": failed}
+            "mean_soh": _round(float(np.mean([r["soh"] for r in results]))), "results": results, "failed": failed,
+            "battery_report": report}
 
 
 def analyse_upload(raw: bytes, filename: str, rated_ah: float, profile: str = "other",
                    issue_passports: bool = True, user: dict | None = None) -> dict:
+    raw, rated_ah, profile, report = _from_report(raw, rated_ah, profile)
     if profile not in PROFILES:
         raise UploadError(f"Unknown cell type '{profile}'. Use one of: {', '.join(PROFILES)}.")
     if not (isinstance(rated_ah, (int, float)) and 0.01 <= rated_ah <= 1000):
@@ -353,11 +394,12 @@ def analyse_upload(raw: bytes, filename: str, rated_ah: float, profile: str = "o
     results, failed = [], []
     for cid, g in df.groupby("cell_id", sort=False):
         try:
-            results.append(analyse_cell(g, float(rated_ah), profile))
+            results.append(analyse_cell(g, float(rated_ah), profile, 1 if report else 9))
         except UploadError as e:
             failed.append({"cell_id": str(cid), "problem": str(e)})
     if not results:
         raise UploadError("No battery in the file could be analysed: " + failed[0]["problem"] + ".")
+    _apply_report(results, report)
     results.sort(key=lambda r: (GRADE_RANK[r["grade"]], -r["soh"]))
 
     conn = db.connect()
@@ -407,7 +449,7 @@ def analyse_upload(raw: bytes, filename: str, rated_ah: float, profile: str = "o
                "rated_capacity_ah": float(rated_ah), "batteries": len(results), "rows": int(len(df)),
                "grades": counts, "low_confidence": sum(r["confidence"] == "low" for r in results),
                "mean_soh": _round(float(np.mean([r["soh"] for r in results]))),
-               "results": results, "failed": failed}
+               "results": results, "failed": failed, "battery_report": report}
         import json
         conn.execute("UPDATE uploads SET result = ? WHERE upload_id = ?", (json.dumps(out), upload_id))
         db.audit(conn, user, "upload.create", upload_id,

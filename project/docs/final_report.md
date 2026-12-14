@@ -229,6 +229,14 @@ After the ten sprints the project was extended from an analysis pipeline into a 
 
 Limits: the trend forecasts used for uploads are rough (their errors on the laboratory cells are in section 4), the network is small, and the Docker image was written but not built in the development environment.
 
+## 8b. Version 1.2: ecosystem-scale network and a real battery
+
+- **Ecosystem-scale network (simulated).** The study network (6 actors) is too small for community detection or resilience analysis. A simulated ecosystem of 81 actors in five Indian regions handling 3,000 batteries (21,743 signed hand-offs) was analysed with NetworkX. Louvain finds 6 communities (modularity 0.469) that follow regions (NMI 0.746) more than roles (NMI 0.273). The national AI assessment platform is the broker (betweenness 0.5704) with the lowest Burt constraint (0.0392). First-life supply chains are regional; the second-life market is one national community around the AI platform. Removing the AI platform alone leaves 100% of batteries a route to formal recycling, but removing all 6 assessors leaves 0%: the assessment layer, not any single actor, is the point of failure. A targeted attack by betweenness collapses the formal route after about 15% of actors; random failure declines gradually. 15% of batteries leak to informal collectors. Details: platform.md, section 6a.
+- **A real battery in the demo.** The Assess page accepts the battery report that any Windows laptop writes (`powercfg /batteryreport`). Health is full-charge over design capacity (±3% for the laptop's own estimate); the capacity history gives the trend, and the battery is graded and receives a signed passport.
+- **Tests:** 116 (14 new).
+
+![Ecosystem](figures/fig06_ecosystem.png)
+
 ## References
 - Saha, B. and Goebel, K. (2007). *Battery Data Set.* NASA Ames Prognostics Data Repository, NASA Ames Research Center.
 - CALCE Battery Research Group. *CS2 Battery Data.* Center for Advanced Life Cycle Engineering, University of Maryland.
@@ -238,3 +246,7 @@ Limits: the trend forecasts used for uploads are rough (their errors on the labo
 - Romano, Y., Patterson, E. and Candès, E. (2019). Conformalized Quantile Regression. *NeurIPS.*
 - Bernstein, D. J., Duif, N., Lange, T., Schwabe, P. and Yang, B.-Y. (2012). High-speed high-security signatures. *Journal of Cryptographic Engineering.*
 - Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. *JMLR* 12.
+- Blondel, V. D., Guillaume, J.-L., Lambiotte, R. and Lefebvre, E. (2008). Fast unfolding of communities in large networks. *J. Stat. Mech.* P10008.
+- Burt, R. S. (1992). *Structural Holes: The Social Structure of Competition.* Harvard University Press.
+- Albert, R., Jeong, H. and Barabási, A.-L. (2000). Error and attack tolerance of complex networks. *Nature* 406, 378-382.
+- Newman, M. E. J. (2003). Mixing patterns in networks. *Phys. Rev. E* 67, 026126.

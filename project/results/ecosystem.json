@@ -1,0 +1,8776 @@
+{
+ "simulated": true,
+ "params": {
+  "batteries": 3000,
+  "seed": 7,
+  "p_same_region": 0.85,
+  "p_service": 0.6,
+  "p_informal": 0.15,
+  "p_ai": 0.45,
+  "p_second_life": 0.75,
+  "p_warranty": 0.08,
+  "p_material": 0.5
+ },
+ "outcome": {
+  "second_life_then_recycled": 1898,
+  "informal": 454,
+  "recycled_directly": 648
+ },
+ "stats": {
+  "actors": 81,
+  "links": 1119,
+  "handoffs": 21743,
+  "batteries": 3000,
+  "events": 24743,
+  "density": 0.1727,
+  "reciprocity": 0.5308,
+  "clustering": 0.1221,
+  "transitivity": 0.1478,
+  "avg_path": 1.933,
+  "diameter": 4,
+  "components": 1,
+  "strength_gini": 0.389,
+  "top10_share": 0.287,
+  "max_strength": 4016,
+  "mean_strength": 536.9,
+  "communities": 6,
+  "modularity_louvain": 0.469,
+  "modularity_greedy": 0.463,
+  "communities_greedy": 6,
+  "nmi_region": 0.746,
+  "nmi_role": 0.273,
+  "assortativity_region": 0.116,
+  "assortativity_role": -0.303,
+  "closed_loop_reach": 1.0
+ },
+ "findings": {
+  "broker": "AI-NAT-1",
+  "broker_role": "AI assessment platform",
+  "broker_betweenness": 0.5704,
+  "broker_pagerank_rank": 1,
+  "structural_hole": "AI-NAT-1",
+  "structural_hole_role": "AI assessment platform",
+  "structural_hole_constraint": 0.0392,
+  "bridge": "AI-NAT-1",
+  "bridge_role": "AI assessment platform",
+  "bridge_share": 0.116,
+  "cross_community_share": 0.321,
+  "leakage_share": 0.151,
+  "without_broker": {
+   "removed": "AI-NAT-1",
+   "reach": 1.0,
+   "largest": 0.9877
+  },
+  "without_assessors": {
+   "removed": 6,
+   "share_of_actors": 0.074,
+   "reach": 0.0
+  },
+  "reach_after_10pct": {
+   "Highest strength first": 1.0,
+   "Highest betweenness first": 1.0,
+   "Random failure": 0.8904
+  }
+ },
+ "roles": {
+  "cellmaker": "Cell manufacturer",
+  "oem": "Vehicle maker (OEM)",
+  "fleet": "Fleet operator",
+  "service": "Service centre",
+  "ai": "AI assessment platform",
+  "lab": "Test lab (assessor)",
+  "repurposer": "Repurposer",
+  "recycler": "Recycler",
+  "informal": "Informal collector"
+ },
+ "regions": [
+  "Karnataka",
+  "Tamil Nadu",
+  "Maharashtra",
+  "Gujarat",
+  "Delhi NCR"
+ ],
+ "nodes": [
+  {
+   "id": "AI-NAT-1",
+   "role": "ai",
+   "label": "AI assessment platform",
+   "region": "National",
+   "community": 0,
+   "x": -0.0173,
+   "y": -0.0235,
+   "in": 2008,
+   "out": 2008,
+   "strength": 4016,
+   "degree": 41,
+   "betweenness": 0.5704,
+   "betweenness_hops": 0.063,
+   "closeness": 0.6723,
+   "pagerank": 0.0816,
+   "hub": 0.4501,
+   "authority": 0.0,
+   "constraint": 0.0392,
+   "effective_size": 41.0,
+   "cross_community": 1611
+  },
+  {
+   "id": "CEL-DEL-4",
+   "role": "cellmaker",
+   "label": "Cell manufacturer",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.1374,
+   "y": 0.8348,
+   "in": 363,
+   "out": 833,
+   "strength": 1196,
+   "degree": 16,
+   "betweenness": 0.1161,
+   "betweenness_hops": 0.0529,
+   "closeness": 0.5031,
+   "pagerank": 0.0271,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1216,
+   "effective_size": 16.0,
+   "cross_community": 687
+  },
+  {
+   "id": "CEL-GUJ-3",
+   "role": "cellmaker",
+   "label": "Cell manufacturer",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -1.3534,
+   "y": 0.6109,
+   "in": 237,
+   "out": 657,
+   "strength": 894,
+   "degree": 16,
+   "betweenness": 0.1085,
+   "betweenness_hops": 0.0529,
+   "closeness": 0.5031,
+   "pagerank": 0.0183,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1207,
+   "effective_size": 16.0,
+   "cross_community": 516
+  },
+  {
+   "id": "CEL-NAT-1",
+   "role": "cellmaker",
+   "label": "Cell manufacturer",
+   "region": "National",
+   "community": 1,
+   "x": 1.61,
+   "y": 0.0615,
+   "in": 292,
+   "out": 655,
+   "strength": 947,
+   "degree": 16,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0529,
+   "closeness": 0.5031,
+   "pagerank": 0.0222,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.0925,
+   "effective_size": 16.0,
+   "cross_community": 696
+  },
+  {
+   "id": "CEL-NAT-2",
+   "role": "cellmaker",
+   "label": "Cell manufacturer",
+   "region": "National",
+   "community": 1,
+   "x": 1.5095,
+   "y": 0.1851,
+   "in": 408,
+   "out": 855,
+   "strength": 1263,
+   "degree": 16,
+   "betweenness": 0.359,
+   "betweenness_hops": 0.0529,
+   "closeness": 0.5031,
+   "pagerank": 0.0302,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.0954,
+   "effective_size": 16.0,
+   "cross_community": 928
+  },
+  {
+   "id": "FLE-DEL-1",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.2045,
+   "y": 1.366,
+   "in": 261,
+   "out": 261,
+   "strength": 522,
+   "degree": 23,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0142,
+   "closeness": 0.5714,
+   "pagerank": 0.0107,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1271,
+   "effective_size": 22.91,
+   "cross_community": 146
+  },
+  {
+   "id": "FLE-DEL-2",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.4382,
+   "y": 1.1969,
+   "in": 363,
+   "out": 363,
+   "strength": 726,
+   "degree": 26,
+   "betweenness": 0.0193,
+   "betweenness_hops": 0.0181,
+   "closeness": 0.5839,
+   "pagerank": 0.0142,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1189,
+   "effective_size": 25.907,
+   "cross_community": 232
+  },
+  {
+   "id": "FLE-DEL-3",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.3363,
+   "y": 1.2775,
+   "in": 435,
+   "out": 435,
+   "strength": 870,
+   "degree": 28,
+   "betweenness": 0.0902,
+   "betweenness_hops": 0.0216,
+   "closeness": 0.5926,
+   "pagerank": 0.0164,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1139,
+   "effective_size": 27.907,
+   "cross_community": 281
+  },
+  {
+   "id": "FLE-DEL-4",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.604,
+   "y": 1.0824,
+   "in": 196,
+   "out": 196,
+   "strength": 392,
+   "degree": 21,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0114,
+   "closeness": 0.5517,
+   "pagerank": 0.0085,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1155,
+   "effective_size": 20.913,
+   "cross_community": 120
+  },
+  {
+   "id": "FLE-DEL-5",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.4696,
+   "y": 1.0362,
+   "in": 248,
+   "out": 248,
+   "strength": 496,
+   "degree": 26,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0166,
+   "closeness": 0.5839,
+   "pagerank": 0.0103,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1252,
+   "effective_size": 25.91,
+   "cross_community": 145
+  },
+  {
+   "id": "FLE-GUJ-1",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -1.0011,
+   "y": 0.466,
+   "in": 118,
+   "out": 118,
+   "strength": 236,
+   "degree": 21,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0103,
+   "closeness": 0.5479,
+   "pagerank": 0.0062,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1231,
+   "effective_size": 20.923,
+   "cross_community": 83
+  },
+  {
+   "id": "FLE-GUJ-2",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -1.0078,
+   "y": 0.843,
+   "in": 251,
+   "out": 251,
+   "strength": 502,
+   "degree": 28,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0201,
+   "closeness": 0.5882,
+   "pagerank": 0.0109,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1113,
+   "effective_size": 27.912,
+   "cross_community": 169
+  },
+  {
+   "id": "FLE-GUJ-3",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -1.0089,
+   "y": 0.7424,
+   "in": 397,
+   "out": 397,
+   "strength": 794,
+   "degree": 28,
+   "betweenness": 0.1071,
+   "betweenness_hops": 0.0214,
+   "closeness": 0.5882,
+   "pagerank": 0.0161,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1141,
+   "effective_size": 27.913,
+   "cross_community": 257
+  },
+  {
+   "id": "FLE-GUJ-4",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -0.973,
+   "y": 0.9638,
+   "in": 151,
+   "out": 151,
+   "strength": 302,
+   "degree": 22,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0119,
+   "closeness": 0.5556,
+   "pagerank": 0.0075,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1132,
+   "effective_size": 21.915,
+   "cross_community": 98
+  },
+  {
+   "id": "FLE-GUJ-5",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -0.9342,
+   "y": 0.5953,
+   "in": 163,
+   "out": 163,
+   "strength": 326,
+   "degree": 21,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.01,
+   "closeness": 0.5556,
+   "pagerank": 0.0079,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1259,
+   "effective_size": 20.92,
+   "cross_community": 96
+  },
+  {
+   "id": "FLE-KAR-1",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 1.1706,
+   "y": 0.1021,
+   "in": 284,
+   "out": 284,
+   "strength": 568,
+   "degree": 22,
+   "betweenness": 0.0117,
+   "betweenness_hops": 0.0135,
+   "closeness": 0.5556,
+   "pagerank": 0.0116,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1457,
+   "effective_size": 21.874,
+   "cross_community": 158
+  },
+  {
+   "id": "FLE-KAR-2",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 1.2699,
+   "y": -0.1599,
+   "in": 250,
+   "out": 250,
+   "strength": 500,
+   "degree": 23,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0139,
+   "closeness": 0.5714,
+   "pagerank": 0.0104,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1547,
+   "effective_size": 22.878,
+   "cross_community": 147
+  },
+  {
+   "id": "FLE-KAR-3",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 1.1717,
+   "y": -0.1141,
+   "in": 293,
+   "out": 293,
+   "strength": 586,
+   "degree": 26,
+   "betweenness": 0.0223,
+   "betweenness_hops": 0.0201,
+   "closeness": 0.5797,
+   "pagerank": 0.0121,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1455,
+   "effective_size": 25.872,
+   "cross_community": 175
+  },
+  {
+   "id": "FLE-KAR-4",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 1.1029,
+   "y": 0.1583,
+   "in": 240,
+   "out": 240,
+   "strength": 480,
+   "degree": 24,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0146,
+   "closeness": 0.5714,
+   "pagerank": 0.01,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1669,
+   "effective_size": 23.868,
+   "cross_community": 133
+  },
+  {
+   "id": "FLE-KAR-5",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 1.2443,
+   "y": -0.0477,
+   "in": 321,
+   "out": 321,
+   "strength": 642,
+   "degree": 28,
+   "betweenness": 0.0878,
+   "betweenness_hops": 0.0227,
+   "closeness": 0.5839,
+   "pagerank": 0.0129,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1452,
+   "effective_size": 27.867,
+   "cross_community": 191
+  },
+  {
+   "id": "FLE-MAH-1",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -1.1054,
+   "y": -0.742,
+   "in": 201,
+   "out": 201,
+   "strength": 402,
+   "degree": 26,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0183,
+   "closeness": 0.5714,
+   "pagerank": 0.0104,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.0896,
+   "effective_size": 25.882,
+   "cross_community": 129
+  },
+  {
+   "id": "FLE-MAH-2",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -1.1558,
+   "y": -0.9382,
+   "in": 77,
+   "out": 77,
+   "strength": 154,
+   "degree": 19,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0087,
+   "closeness": 0.5405,
+   "pagerank": 0.0054,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1121,
+   "effective_size": 18.893,
+   "cross_community": 41
+  },
+  {
+   "id": "FLE-MAH-3",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -1.0709,
+   "y": -0.6913,
+   "in": 314,
+   "out": 314,
+   "strength": 628,
+   "degree": 27,
+   "betweenness": 0.1022,
+   "betweenness_hops": 0.0195,
+   "closeness": 0.5797,
+   "pagerank": 0.0152,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1029,
+   "effective_size": 26.889,
+   "cross_community": 172
+  },
+  {
+   "id": "FLE-MAH-4",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -0.9854,
+   "y": -0.9539,
+   "in": 71,
+   "out": 71,
+   "strength": 142,
+   "degree": 16,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0071,
+   "closeness": 0.5333,
+   "pagerank": 0.005,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.114,
+   "effective_size": 15.902,
+   "cross_community": 40
+  },
+  {
+   "id": "FLE-MAH-5",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -1.0771,
+   "y": -0.6082,
+   "in": 142,
+   "out": 142,
+   "strength": 284,
+   "degree": 23,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0137,
+   "closeness": 0.5634,
+   "pagerank": 0.0082,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1068,
+   "effective_size": 22.888,
+   "cross_community": 76
+  },
+  {
+   "id": "FLE-TAM-1",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.4682,
+   "y": -1.0567,
+   "in": 121,
+   "out": 121,
+   "strength": 242,
+   "degree": 23,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0131,
+   "closeness": 0.5634,
+   "pagerank": 0.0073,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1075,
+   "effective_size": 22.901,
+   "cross_community": 88
+  },
+  {
+   "id": "FLE-TAM-2",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.3845,
+   "y": -1.1924,
+   "in": 250,
+   "out": 250,
+   "strength": 500,
+   "degree": 25,
+   "betweenness": 0.1035,
+   "betweenness_hops": 0.0169,
+   "closeness": 0.5714,
+   "pagerank": 0.0127,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1134,
+   "effective_size": 24.896,
+   "cross_community": 170
+  },
+  {
+   "id": "FLE-TAM-3",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.1672,
+   "y": -1.3332,
+   "in": 76,
+   "out": 76,
+   "strength": 152,
+   "degree": 19,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0084,
+   "closeness": 0.5442,
+   "pagerank": 0.0053,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1083,
+   "effective_size": 18.911,
+   "cross_community": 58
+  },
+  {
+   "id": "FLE-TAM-4",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.5812,
+   "y": -1.0237,
+   "in": 114,
+   "out": 114,
+   "strength": 228,
+   "degree": 22,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0128,
+   "closeness": 0.5594,
+   "pagerank": 0.007,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1125,
+   "effective_size": 21.902,
+   "cross_community": 87
+  },
+  {
+   "id": "FLE-TAM-5",
+   "role": "fleet",
+   "label": "Fleet operator",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.3142,
+   "y": -1.3035,
+   "in": 111,
+   "out": 111,
+   "strength": 222,
+   "degree": 23,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0133,
+   "closeness": 0.5674,
+   "pagerank": 0.0069,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1137,
+   "effective_size": 22.904,
+   "cross_community": 75
+  },
+  {
+   "id": "INF-DEL-1",
+   "role": "informal",
+   "label": "Informal collector",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.6285,
+   "y": 1.5488,
+   "in": 126,
+   "out": 0,
+   "strength": 126,
+   "degree": 6,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0,
+   "closeness": 0.4145,
+   "pagerank": 0.0064,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2218,
+   "effective_size": 6.0,
+   "cross_community": 1
+  },
+  {
+   "id": "INF-GUJ-1",
+   "role": "informal",
+   "label": "Informal collector",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -0.6513,
+   "y": 0.867,
+   "in": 94,
+   "out": 0,
+   "strength": 94,
+   "degree": 10,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0,
+   "closeness": 0.4324,
+   "pagerank": 0.0057,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.218,
+   "effective_size": 10.0,
+   "cross_community": 6
+  },
+  {
+   "id": "INF-KAR-1",
+   "role": "informal",
+   "label": "Informal collector",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 0.9863,
+   "y": -0.2393,
+   "in": 127,
+   "out": 0,
+   "strength": 127,
+   "degree": 5,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0,
+   "closeness": 0.4061,
+   "pagerank": 0.0066,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2055,
+   "effective_size": 5.0,
+   "cross_community": 0
+  },
+  {
+   "id": "INF-MAH-1",
+   "role": "informal",
+   "label": "Informal collector",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -1.2365,
+   "y": -0.4387,
+   "in": 56,
+   "out": 0,
+   "strength": 56,
+   "degree": 9,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0,
+   "closeness": 0.4233,
+   "pagerank": 0.0046,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2857,
+   "effective_size": 9.0,
+   "cross_community": 5
+  },
+  {
+   "id": "INF-TAM-1",
+   "role": "informal",
+   "label": "Informal collector",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.4693,
+   "y": -1.5488,
+   "in": 51,
+   "out": 0,
+   "strength": 51,
+   "degree": 8,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0,
+   "closeness": 0.4145,
+   "pagerank": 0.0046,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2403,
+   "effective_size": 8.0,
+   "cross_community": 4
+  },
+  {
+   "id": "LAB-DEL-1",
+   "role": "lab",
+   "label": "Test lab (assessor)",
+   "region": "Delhi NCR",
+   "community": 0,
+   "x": 0.2925,
+   "y": -0.1441,
+   "in": 594,
+   "out": 594,
+   "strength": 1188,
+   "degree": 28,
+   "betweenness": 0.0872,
+   "betweenness_hops": 0.031,
+   "closeness": 0.5517,
+   "pagerank": 0.023,
+   "hub": 0.1692,
+   "authority": 0.0,
+   "constraint": 0.1627,
+   "effective_size": 28.0,
+   "cross_community": 342
+  },
+  {
+   "id": "LAB-GUJ-1",
+   "role": "lab",
+   "label": "Test lab (assessor)",
+   "region": "Gujarat",
+   "community": 0,
+   "x": -0.1793,
+   "y": 0.0186,
+   "in": 506,
+   "out": 506,
+   "strength": 1012,
+   "degree": 40,
+   "betweenness": 0.016,
+   "betweenness_hops": 0.0615,
+   "closeness": 0.6612,
+   "pagerank": 0.0221,
+   "hub": 0.1041,
+   "authority": 0.0,
+   "constraint": 0.0954,
+   "effective_size": 40.0,
+   "cross_community": 331
+  },
+  {
+   "id": "LAB-KAR-1",
+   "role": "lab",
+   "label": "Test lab (assessor)",
+   "region": "Karnataka",
+   "community": 0,
+   "x": -0.0901,
+   "y": -0.1278,
+   "in": 643,
+   "out": 643,
+   "strength": 1286,
+   "degree": 40,
+   "betweenness": 0.0218,
+   "betweenness_hops": 0.061,
+   "closeness": 0.6612,
+   "pagerank": 0.026,
+   "hub": 0.1525,
+   "authority": 0.0,
+   "constraint": 0.0938,
+   "effective_size": 40.0,
+   "cross_community": 430
+  },
+  {
+   "id": "LAB-MAH-1",
+   "role": "lab",
+   "label": "Test lab (assessor)",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -0.8151,
+   "y": -0.7208,
+   "in": 403,
+   "out": 403,
+   "strength": 806,
+   "degree": 34,
+   "betweenness": 0.0207,
+   "betweenness_hops": 0.046,
+   "closeness": 0.6015,
+   "pagerank": 0.0203,
+   "hub": 0.0756,
+   "authority": 0.0,
+   "constraint": 0.1214,
+   "effective_size": 34.0,
+   "cross_community": 170
+  },
+  {
+   "id": "LAB-TAM-1",
+   "role": "lab",
+   "label": "Test lab (assessor)",
+   "region": "Tamil Nadu",
+   "community": 0,
+   "x": 0.1697,
+   "y": 0.3589,
+   "in": 290,
+   "out": 290,
+   "strength": 580,
+   "degree": 31,
+   "betweenness": 0.0111,
+   "betweenness_hops": 0.0418,
+   "closeness": 0.5755,
+   "pagerank": 0.016,
+   "hub": 0.0485,
+   "authority": 0.0,
+   "constraint": 0.1173,
+   "effective_size": 31.0,
+   "cross_community": 184
+  },
+  {
+   "id": "OEM-DEL-1",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.2024,
+   "y": 1.0428,
+   "in": 467,
+   "out": 467,
+   "strength": 934,
+   "degree": 35,
+   "betweenness": 0.0601,
+   "betweenness_hops": 0.028,
+   "closeness": 0.5926,
+   "pagerank": 0.0156,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1425,
+   "effective_size": 33.738,
+   "cross_community": 265
+  },
+  {
+   "id": "OEM-DEL-2",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.3039,
+   "y": 0.9874,
+   "in": 487,
+   "out": 487,
+   "strength": 974,
+   "degree": 37,
+   "betweenness": 0.0434,
+   "betweenness_hops": 0.0311,
+   "closeness": 0.6015,
+   "pagerank": 0.0162,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.145,
+   "effective_size": 35.687,
+   "cross_community": 265
+  },
+  {
+   "id": "OEM-GUJ-1",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -1.2038,
+   "y": 0.7264,
+   "in": 294,
+   "out": 294,
+   "strength": 588,
+   "degree": 31,
+   "betweenness": 0.0142,
+   "betweenness_hops": 0.028,
+   "closeness": 0.5755,
+   "pagerank": 0.0101,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1718,
+   "effective_size": 29.767,
+   "cross_community": 126
+  },
+  {
+   "id": "OEM-GUJ-2",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -1.1588,
+   "y": 0.6357,
+   "in": 339,
+   "out": 339,
+   "strength": 678,
+   "degree": 29,
+   "betweenness": 0.0872,
+   "betweenness_hops": 0.0252,
+   "closeness": 0.5674,
+   "pagerank": 0.0112,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.159,
+   "effective_size": 27.812,
+   "cross_community": 165
+  },
+  {
+   "id": "OEM-KAR-1",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 1.4766,
+   "y": -0.0548,
+   "in": 139,
+   "out": 139,
+   "strength": 278,
+   "degree": 25,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0225,
+   "closeness": 0.5517,
+   "pagerank": 0.0062,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1173,
+   "effective_size": 24.164,
+   "cross_community": 68
+  },
+  {
+   "id": "OEM-KAR-2",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 1.3665,
+   "y": 0.056,
+   "in": 767,
+   "out": 767,
+   "strength": 1534,
+   "degree": 39,
+   "betweenness": 0.116,
+   "betweenness_hops": 0.0349,
+   "closeness": 0.6107,
+   "pagerank": 0.0245,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1212,
+   "effective_size": 37.949,
+   "cross_community": 333
+  },
+  {
+   "id": "OEM-MAH-1",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -1.2291,
+   "y": -0.8302,
+   "in": 171,
+   "out": 171,
+   "strength": 342,
+   "degree": 21,
+   "betweenness": 0.044,
+   "betweenness_hops": 0.0149,
+   "closeness": 0.5333,
+   "pagerank": 0.0074,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1329,
+   "effective_size": 19.635,
+   "cross_community": 168
+  },
+  {
+   "id": "OEM-MAH-2",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -1.0733,
+   "y": -0.8539,
+   "in": 168,
+   "out": 168,
+   "strength": 336,
+   "degree": 19,
+   "betweenness": 0.0517,
+   "betweenness_hops": 0.0134,
+   "closeness": 0.5298,
+   "pagerank": 0.0071,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1482,
+   "effective_size": 17.649,
+   "cross_community": 167
+  },
+  {
+   "id": "OEM-TAM-1",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.3375,
+   "y": -0.9316,
+   "in": 126,
+   "out": 126,
+   "strength": 252,
+   "degree": 26,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0201,
+   "closeness": 0.5556,
+   "pagerank": 0.006,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1237,
+   "effective_size": 24.874,
+   "cross_community": 140
+  },
+  {
+   "id": "OEM-TAM-2",
+   "role": "oem",
+   "label": "Vehicle maker (OEM)",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.303,
+   "y": -1.1009,
+   "in": 247,
+   "out": 247,
+   "strength": 494,
+   "degree": 30,
+   "betweenness": 0.0991,
+   "betweenness_hops": 0.0238,
+   "closeness": 0.5714,
+   "pagerank": 0.0095,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1304,
+   "effective_size": 28.784,
+   "cross_community": 271
+  },
+  {
+   "id": "REC-DEL-1",
+   "role": "recycler",
+   "label": "Recycler",
+   "region": "Delhi NCR",
+   "community": 0,
+   "x": 0.1552,
+   "y": -0.1803,
+   "in": 544,
+   "out": 293,
+   "strength": 837,
+   "degree": 10,
+   "betweenness": 0.459,
+   "betweenness_hops": 0.0305,
+   "closeness": 0.4706,
+   "pagerank": 0.0208,
+   "hub": 0.0,
+   "authority": 0.13,
+   "constraint": 0.1973,
+   "effective_size": 10.0,
+   "cross_community": 307
+  },
+  {
+   "id": "REC-GUJ-1",
+   "role": "recycler",
+   "label": "Recycler",
+   "region": "Gujarat",
+   "community": 0,
+   "x": -0.141,
+   "y": 0.1831,
+   "in": 399,
+   "out": 204,
+   "strength": 603,
+   "degree": 10,
+   "betweenness": 0.0229,
+   "betweenness_hops": 0.0305,
+   "closeness": 0.4706,
+   "pagerank": 0.0165,
+   "hub": 0.0,
+   "authority": 0.0907,
+   "constraint": 0.1908,
+   "effective_size": 10.0,
+   "cross_community": 213
+  },
+  {
+   "id": "REC-KAR-1",
+   "role": "recycler",
+   "label": "Recycler",
+   "region": "Karnataka",
+   "community": 0,
+   "x": -0.123,
+   "y": -0.2449,
+   "in": 515,
+   "out": 259,
+   "strength": 774,
+   "degree": 10,
+   "betweenness": 0.0271,
+   "betweenness_hops": 0.0305,
+   "closeness": 0.4706,
+   "pagerank": 0.0201,
+   "hub": 0.0,
+   "authority": 0.1209,
+   "constraint": 0.1937,
+   "effective_size": 10.0,
+   "cross_community": 274
+  },
+  {
+   "id": "REC-MAH-1",
+   "role": "recycler",
+   "label": "Recycler",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -0.6513,
+   "y": -0.823,
+   "in": 366,
+   "out": 195,
+   "strength": 561,
+   "degree": 10,
+   "betweenness": 0.0271,
+   "betweenness_hops": 0.0305,
+   "closeness": 0.4706,
+   "pagerank": 0.0161,
+   "hub": 0.0,
+   "authority": 0.0766,
+   "constraint": 0.1787,
+   "effective_size": 10.0,
+   "cross_community": 425
+  },
+  {
+   "id": "REC-NAT-1",
+   "role": "recycler",
+   "label": "Recycler",
+   "region": "National",
+   "community": 0,
+   "x": 0.1181,
+   "y": 0.0734,
+   "in": 438,
+   "out": 203,
+   "strength": 641,
+   "degree": 10,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0305,
+   "closeness": 0.4706,
+   "pagerank": 0.018,
+   "hub": 0.0,
+   "authority": 0.0951,
+   "constraint": 0.1434,
+   "effective_size": 10.0,
+   "cross_community": 242
+  },
+  {
+   "id": "REC-TAM-1",
+   "role": "recycler",
+   "label": "Recycler",
+   "region": "Tamil Nadu",
+   "community": 0,
+   "x": 0.2728,
+   "y": 0.1884,
+   "in": 284,
+   "out": 146,
+   "strength": 430,
+   "degree": 10,
+   "betweenness": 0.0191,
+   "betweenness_hops": 0.0305,
+   "closeness": 0.4706,
+   "pagerank": 0.0133,
+   "hub": 0.0,
+   "authority": 0.0586,
+   "constraint": 0.1842,
+   "effective_size": 10.0,
+   "cross_community": 160
+  },
+  {
+   "id": "REP-DEL-1",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Delhi NCR",
+   "community": 0,
+   "x": 0.2552,
+   "y": -0.3301,
+   "in": 124,
+   "out": 124,
+   "strength": 248,
+   "degree": 6,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0008,
+   "closeness": 0.4255,
+   "pagerank": 0.0064,
+   "hub": 0.0,
+   "authority": 0.03,
+   "constraint": 0.3991,
+   "effective_size": 6.0,
+   "cross_community": 3
+  },
+  {
+   "id": "REP-DEL-2",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Delhi NCR",
+   "community": 0,
+   "x": 0.1928,
+   "y": -0.0555,
+   "in": 395,
+   "out": 395,
+   "strength": 790,
+   "degree": 6,
+   "betweenness": 0.0116,
+   "betweenness_hops": 0.0009,
+   "closeness": 0.4255,
+   "pagerank": 0.0157,
+   "hub": 0.0,
+   "authority": 0.0936,
+   "constraint": 0.4054,
+   "effective_size": 6.0,
+   "cross_community": 18
+  },
+  {
+   "id": "REP-GUJ-1",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Gujarat",
+   "community": 0,
+   "x": -0.3098,
+   "y": -0.1635,
+   "in": 178,
+   "out": 178,
+   "strength": 356,
+   "degree": 6,
+   "betweenness": 0.0112,
+   "betweenness_hops": 0.0008,
+   "closeness": 0.4255,
+   "pagerank": 0.0085,
+   "hub": 0.0,
+   "authority": 0.0398,
+   "constraint": 0.4467,
+   "effective_size": 6.0,
+   "cross_community": 4
+  },
+  {
+   "id": "REP-GUJ-2",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Gujarat",
+   "community": 0,
+   "x": -0.2942,
+   "y": 0.122,
+   "in": 189,
+   "out": 189,
+   "strength": 378,
+   "degree": 6,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0006,
+   "closeness": 0.4255,
+   "pagerank": 0.009,
+   "hub": 0.0,
+   "authority": 0.0412,
+   "constraint": 0.3926,
+   "effective_size": 6.0,
+   "cross_community": 5
+  },
+  {
+   "id": "REP-KAR-1",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Karnataka",
+   "community": 0,
+   "x": -0.0193,
+   "y": -0.2933,
+   "in": 225,
+   "out": 225,
+   "strength": 450,
+   "degree": 6,
+   "betweenness": 0.0111,
+   "betweenness_hops": 0.0009,
+   "closeness": 0.4255,
+   "pagerank": 0.01,
+   "hub": 0.0,
+   "authority": 0.0523,
+   "constraint": 0.4292,
+   "effective_size": 6.0,
+   "cross_community": 7
+  },
+  {
+   "id": "REP-KAR-2",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Karnataka",
+   "community": 0,
+   "x": -0.2787,
+   "y": -0.0653,
+   "in": 202,
+   "out": 202,
+   "strength": 404,
+   "degree": 6,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0006,
+   "closeness": 0.4255,
+   "pagerank": 0.0092,
+   "hub": 0.0,
+   "authority": 0.0494,
+   "constraint": 0.4552,
+   "effective_size": 6.0,
+   "cross_community": 5
+  },
+  {
+   "id": "REP-MAH-1",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -0.6606,
+   "y": -0.6976,
+   "in": 205,
+   "out": 205,
+   "strength": 410,
+   "degree": 6,
+   "betweenness": 0.0127,
+   "betweenness_hops": 0.0008,
+   "closeness": 0.4255,
+   "pagerank": 0.0099,
+   "hub": 0.0,
+   "authority": 0.0443,
+   "constraint": 0.4199,
+   "effective_size": 6.0,
+   "cross_community": 221
+  },
+  {
+   "id": "REP-MAH-2",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -0.6626,
+   "y": -0.5662,
+   "in": 118,
+   "out": 118,
+   "strength": 236,
+   "degree": 6,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0006,
+   "closeness": 0.4255,
+   "pagerank": 0.0067,
+   "hub": 0.0,
+   "authority": 0.0229,
+   "constraint": 0.4004,
+   "effective_size": 6.0,
+   "cross_community": 128
+  },
+  {
+   "id": "REP-TAM-1",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Tamil Nadu",
+   "community": 0,
+   "x": -0.0547,
+   "y": 0.42,
+   "in": 96,
+   "out": 96,
+   "strength": 192,
+   "degree": 6,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0004,
+   "closeness": 0.4255,
+   "pagerank": 0.0059,
+   "hub": 0.0,
+   "authority": 0.02,
+   "constraint": 0.3989,
+   "effective_size": 6.0,
+   "cross_community": 3
+  },
+  {
+   "id": "REP-TAM-2",
+   "role": "repurposer",
+   "label": "Repurposer",
+   "region": "Tamil Nadu",
+   "community": 0,
+   "x": 0.0512,
+   "y": 0.264,
+   "in": 166,
+   "out": 166,
+   "strength": 332,
+   "degree": 6,
+   "betweenness": 0.0116,
+   "betweenness_hops": 0.0009,
+   "closeness": 0.4255,
+   "pagerank": 0.0086,
+   "hub": 0.0,
+   "authority": 0.0348,
+   "constraint": 0.3751,
+   "effective_size": 6.0,
+   "cross_community": 10
+  },
+  {
+   "id": "SER-DEL-1",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.239,
+   "y": 1.1842,
+   "in": 309,
+   "out": 309,
+   "strength": 618,
+   "degree": 25,
+   "betweenness": 0.0021,
+   "betweenness_hops": 0.0176,
+   "closeness": 0.5298,
+   "pagerank": 0.0129,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2009,
+   "effective_size": 23.536,
+   "cross_community": 71
+  },
+  {
+   "id": "SER-DEL-2",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.632,
+   "y": 1.2826,
+   "in": 158,
+   "out": 158,
+   "strength": 316,
+   "degree": 19,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0085,
+   "closeness": 0.5096,
+   "pagerank": 0.0076,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.207,
+   "effective_size": 17.486,
+   "cross_community": 27
+  },
+  {
+   "id": "SER-DEL-3",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Delhi NCR",
+   "community": 2,
+   "x": 0.4396,
+   "y": 1.4263,
+   "in": 177,
+   "out": 177,
+   "strength": 354,
+   "degree": 21,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0133,
+   "closeness": 0.5161,
+   "pagerank": 0.0083,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2184,
+   "effective_size": 19.464,
+   "cross_community": 26
+  },
+  {
+   "id": "SER-GUJ-1",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -0.8167,
+   "y": 0.6718,
+   "in": 166,
+   "out": 166,
+   "strength": 332,
+   "degree": 24,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0197,
+   "closeness": 0.5263,
+   "pagerank": 0.0086,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1982,
+   "effective_size": 22.386,
+   "cross_community": 49
+  },
+  {
+   "id": "SER-GUJ-2",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -0.856,
+   "y": 0.7805,
+   "in": 206,
+   "out": 206,
+   "strength": 412,
+   "degree": 24,
+   "betweenness": 0.0017,
+   "betweenness_hops": 0.0172,
+   "closeness": 0.5263,
+   "pagerank": 0.0101,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1983,
+   "effective_size": 22.374,
+   "cross_community": 65
+  },
+  {
+   "id": "SER-GUJ-3",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Gujarat",
+   "community": 3,
+   "x": -1.1705,
+   "y": 0.914,
+   "in": 113,
+   "out": 113,
+   "strength": 226,
+   "degree": 18,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0076,
+   "closeness": 0.5063,
+   "pagerank": 0.0064,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2657,
+   "effective_size": 16.276,
+   "cross_community": 20
+  },
+  {
+   "id": "SER-KAR-1",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 1.2681,
+   "y": 0.1133,
+   "in": 185,
+   "out": 185,
+   "strength": 370,
+   "degree": 26,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0197,
+   "closeness": 0.5333,
+   "pagerank": 0.0088,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1816,
+   "effective_size": 24.742,
+   "cross_community": 70
+  },
+  {
+   "id": "SER-KAR-2",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 1.103,
+   "y": -0.0123,
+   "in": 332,
+   "out": 332,
+   "strength": 664,
+   "degree": 25,
+   "betweenness": 0.0035,
+   "betweenness_hops": 0.0174,
+   "closeness": 0.5298,
+   "pagerank": 0.0138,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2032,
+   "effective_size": 23.749,
+   "cross_community": 86
+  },
+  {
+   "id": "SER-KAR-3",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Karnataka",
+   "community": 1,
+   "x": 0.9706,
+   "y": -0.0481,
+   "in": 130,
+   "out": 130,
+   "strength": 260,
+   "degree": 20,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0103,
+   "closeness": 0.5128,
+   "pagerank": 0.0067,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2105,
+   "effective_size": 18.807,
+   "cross_community": 32
+  },
+  {
+   "id": "SER-MAH-1",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -1.2185,
+   "y": -0.6398,
+   "in": 112,
+   "out": 112,
+   "strength": 224,
+   "degree": 21,
+   "betweenness": 0.0005,
+   "betweenness_hops": 0.014,
+   "closeness": 0.5161,
+   "pagerank": 0.0072,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2222,
+   "effective_size": 19.161,
+   "cross_community": 31
+  },
+  {
+   "id": "SER-MAH-2",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -0.974,
+   "y": -0.7783,
+   "in": 122,
+   "out": 122,
+   "strength": 244,
+   "degree": 19,
+   "betweenness": 0.0003,
+   "betweenness_hops": 0.0116,
+   "closeness": 0.5096,
+   "pagerank": 0.0077,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2173,
+   "effective_size": 17.193,
+   "cross_community": 33
+  },
+  {
+   "id": "SER-MAH-3",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Maharashtra",
+   "community": 4,
+   "x": -1.2534,
+   "y": -0.7387,
+   "in": 109,
+   "out": 109,
+   "strength": 218,
+   "degree": 16,
+   "betweenness": 0.0002,
+   "betweenness_hops": 0.0074,
+   "closeness": 0.5,
+   "pagerank": 0.0071,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.2281,
+   "effective_size": 14.204,
+   "cross_community": 21
+  },
+  {
+   "id": "SER-TAM-1",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.5484,
+   "y": -1.2027,
+   "in": 133,
+   "out": 133,
+   "strength": 266,
+   "degree": 24,
+   "betweenness": 0.0005,
+   "betweenness_hops": 0.0162,
+   "closeness": 0.5263,
+   "pagerank": 0.0084,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.182,
+   "effective_size": 22.471,
+   "cross_community": 52
+  },
+  {
+   "id": "SER-TAM-2",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.1722,
+   "y": -1.0703,
+   "in": 76,
+   "out": 76,
+   "strength": 152,
+   "degree": 19,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0113,
+   "closeness": 0.5096,
+   "pagerank": 0.0058,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1971,
+   "effective_size": 17.612,
+   "cross_community": 26
+  },
+  {
+   "id": "SER-TAM-3",
+   "role": "service",
+   "label": "Service centre",
+   "region": "Tamil Nadu",
+   "community": 5,
+   "x": 0.5034,
+   "y": -1.3132,
+   "in": 120,
+   "out": 120,
+   "strength": 240,
+   "degree": 25,
+   "betweenness": 0.0,
+   "betweenness_hops": 0.0174,
+   "closeness": 0.5298,
+   "pagerank": 0.0077,
+   "hub": 0.0,
+   "authority": 0.0,
+   "constraint": 0.1496,
+   "effective_size": 23.543,
+   "cross_community": 64
+  }
+ ],
+ "edges": [
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-MAH-2",
+   "weight": 47
+  },
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-GUJ-1",
+   "weight": 29
+  },
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-KAR-2",
+   "weight": 210
+  },
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-DEL-1",
+   "weight": 71
+  },
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-MAH-1",
+   "weight": 39
+  },
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-TAM-2",
+   "weight": 58
+  },
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-DEL-2",
+   "weight": 77
+  },
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-TAM-1",
+   "weight": 37
+  },
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-GUJ-2",
+   "weight": 46
+  },
+  {
+   "source": "CEL-NAT-1",
+   "target": "OEM-KAR-1",
+   "weight": 41
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-TAM-2",
+   "weight": 105
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-MAH-1",
+   "weight": 59
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-DEL-1",
+   "weight": 87
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-GUJ-2",
+   "weight": 45
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-GUJ-1",
+   "weight": 46
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-MAH-2",
+   "weight": 58
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-KAR-2",
+   "weight": 289
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-DEL-2",
+   "weight": 77
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-KAR-1",
+   "weight": 46
+  },
+  {
+   "source": "CEL-NAT-2",
+   "target": "OEM-TAM-1",
+   "weight": 43
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-GUJ-2",
+   "weight": 199
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-KAR-1",
+   "weight": 21
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-MAH-2",
+   "weight": 24
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-GUJ-1",
+   "weight": 179
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-KAR-2",
+   "weight": 98
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-TAM-2",
+   "weight": 25
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-DEL-1",
+   "weight": 36
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-MAH-1",
+   "weight": 24
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-DEL-2",
+   "weight": 36
+  },
+  {
+   "source": "CEL-GUJ-3",
+   "target": "OEM-TAM-1",
+   "weight": 15
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-MAH-1",
+   "weight": 33
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-DEL-2",
+   "weight": 263
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-TAM-1",
+   "weight": 20
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-KAR-2",
+   "weight": 123
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-DEL-1",
+   "weight": 246
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-TAM-2",
+   "weight": 46
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-MAH-2",
+   "weight": 29
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-GUJ-2",
+   "weight": 30
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-GUJ-1",
+   "weight": 21
+  },
+  {
+   "source": "CEL-DEL-4",
+   "target": "OEM-KAR-1",
+   "weight": 22
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-GUJ-2",
+   "weight": 84
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REC-MAH-1",
+   "weight": 164
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-MAH-1",
+   "weight": 96
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-DEL-1",
+   "weight": 57
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REC-GUJ-1",
+   "weight": 191
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-DEL-2",
+   "weight": 173
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REC-DEL-1",
+   "weight": 243
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-TAM-2",
+   "weight": 78
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REC-TAM-1",
+   "weight": 131
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-GUJ-1",
+   "weight": 84
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REC-KAR-1",
+   "weight": 233
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-KAR-2",
+   "weight": 98
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-MAH-2",
+   "weight": 47
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REC-NAT-1",
+   "weight": 185
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-KAR-1",
+   "weight": 99
+  },
+  {
+   "source": "AI-NAT-1",
+   "target": "REP-TAM-1",
+   "weight": 45
+  },
+  {
+   "source": "REC-NAT-1",
+   "target": "CEL-DEL-4",
+   "weight": 53
+  },
+  {
+   "source": "REC-NAT-1",
+   "target": "CEL-NAT-1",
+   "weight": 46
+  },
+  {
+   "source": "REC-NAT-1",
+   "target": "CEL-GUJ-3",
+   "weight": 37
+  },
+  {
+   "source": "REC-NAT-1",
+   "target": "CEL-NAT-2",
+   "weight": 67
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-KAR-1",
+   "weight": 28
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-KAR-2",
+   "weight": 13
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-KAR-3",
+   "weight": 25
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-KAR-4",
+   "weight": 19
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-MAH-1",
+   "weight": 7
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-KAR-5",
+   "weight": 30
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-MAH-3",
+   "weight": 3
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-DEL-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-MAH-5",
+   "weight": 3
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-GUJ-4",
+   "weight": 2
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-TAM-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "OEM-KAR-1",
+   "target": "FLE-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-KAR-4",
+   "weight": 117
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-KAR-3",
+   "weight": 131
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-TAM-4",
+   "weight": 3
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-KAR-1",
+   "weight": 138
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-KAR-5",
+   "weight": 152
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-KAR-2",
+   "weight": 129
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-DEL-2",
+   "weight": 4
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-GUJ-3",
+   "weight": 14
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-MAH-4",
+   "weight": 3
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-TAM-2",
+   "weight": 6
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-GUJ-2",
+   "weight": 8
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-MAH-2",
+   "weight": 3
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-DEL-4",
+   "weight": 2
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-DEL-3",
+   "weight": 3
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-MAH-3",
+   "weight": 24
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-MAH-1",
+   "weight": 11
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-GUJ-5",
+   "weight": 3
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-GUJ-4",
+   "weight": 2
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-MAH-5",
+   "weight": 7
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-DEL-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-TAM-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-KAR-2",
+   "target": "FLE-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-KAR-2",
+   "weight": 54
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-KAR-1",
+   "weight": 38
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "INF-KAR-1",
+   "weight": 29
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "AI-NAT-1",
+   "weight": 54
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-GUJ-2",
+   "weight": 3
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-KAR-3",
+   "weight": 24
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "LAB-KAR-1",
+   "weight": 63
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-MAH-3",
+   "weight": 3
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "LAB-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-TAM-3",
+   "weight": 3
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "LAB-GUJ-1",
+   "weight": 6
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-1",
+   "target": "SER-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-KAR-2",
+   "weight": 48
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "LAB-KAR-1",
+   "weight": 58
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-KAR-1",
+   "weight": 29
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "INF-KAR-1",
+   "weight": 24
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "AI-NAT-1",
+   "weight": 51
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-KAR-3",
+   "weight": 19
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-MAH-2",
+   "weight": 4
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "LAB-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-TAM-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "LAB-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "INF-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "INF-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "INF-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-2",
+   "target": "SER-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "LAB-KAR-1",
+   "weight": 57
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "AI-NAT-1",
+   "weight": 65
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "INF-KAR-1",
+   "weight": 24
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-KAR-2",
+   "weight": 65
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-KAR-3",
+   "weight": 28
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-KAR-1",
+   "weight": 25
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-TAM-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "LAB-GUJ-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-DEL-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-MAH-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-GUJ-2",
+   "weight": 5
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "LAB-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "LAB-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-3",
+   "target": "SER-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "LAB-KAR-1",
+   "weight": 58
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "AI-NAT-1",
+   "weight": 49
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "SER-KAR-2",
+   "weight": 60
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "SER-KAR-1",
+   "weight": 25
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "SER-KAR-3",
+   "weight": 16
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "SER-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "INF-KAR-1",
+   "weight": 19
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "INF-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "LAB-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "SER-TAM-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "SER-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "SER-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "SER-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "SER-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-4",
+   "target": "LAB-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-KAR-3",
+   "weight": 27
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "INF-KAR-1",
+   "weight": 31
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-KAR-2",
+   "weight": 62
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "LAB-KAR-1",
+   "weight": 71
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-KAR-1",
+   "weight": 33
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "AI-NAT-1",
+   "weight": 71
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-MAH-3",
+   "weight": 3
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "LAB-GUJ-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "LAB-TAM-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-DEL-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-GUJ-2",
+   "weight": 3
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-KAR-5",
+   "target": "SER-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-KAR-1",
+   "weight": 33
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-TAM-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-KAR-5",
+   "weight": 30
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-KAR-2",
+   "weight": 28
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-DEL-2",
+   "weight": 5
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-TAM-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "OEM-KAR-2",
+   "weight": 11
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-KAR-4",
+   "weight": 23
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-KAR-3",
+   "weight": 24
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-DEL-3",
+   "weight": 5
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-GUJ-4",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-MAH-1",
+   "weight": 3
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-TAM-2",
+   "weight": 3
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-DEL-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-MAH-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "OEM-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-GUJ-3",
+   "weight": 3
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "OEM-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "OEM-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-TAM-3",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "OEM-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "FLE-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-1",
+   "target": "OEM-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "OEM-KAR-1",
+   "weight": 5
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-GUJ-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-KAR-5",
+   "weight": 60
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-DEL-1",
+   "weight": 3
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-KAR-2",
+   "weight": 45
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-KAR-1",
+   "weight": 45
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-KAR-3",
+   "weight": 61
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-KAR-4",
+   "weight": 55
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-DEL-2",
+   "weight": 8
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "OEM-KAR-2",
+   "weight": 18
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-DEL-5",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-MAH-3",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-GUJ-3",
+   "weight": 3
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-TAM-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-GUJ-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-DEL-3",
+   "weight": 8
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-DEL-4",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-MAH-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "OEM-DEL-2",
+   "weight": 3
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "FLE-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "OEM-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-2",
+   "target": "OEM-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-KAR-5",
+   "weight": 26
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "OEM-KAR-2",
+   "weight": 6
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "OEM-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-KAR-3",
+   "weight": 28
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-KAR-2",
+   "weight": 18
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-KAR-1",
+   "weight": 21
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-DEL-5",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-KAR-4",
+   "weight": 13
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-GUJ-4",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-DEL-3",
+   "weight": 3
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "OEM-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "OEM-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-TAM-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-DEL-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-KAR-3",
+   "target": "FLE-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-KAR-1",
+   "weight": 105
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REC-KAR-1",
+   "weight": 206
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-MAH-1",
+   "weight": 16
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-KAR-2",
+   "weight": 90
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REC-NAT-1",
+   "weight": 72
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REC-TAM-1",
+   "weight": 19
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REC-DEL-1",
+   "weight": 17
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REC-MAH-1",
+   "weight": 20
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-MAH-2",
+   "weight": 8
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REC-GUJ-1",
+   "weight": 29
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-GUJ-2",
+   "weight": 14
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-DEL-2",
+   "weight": 26
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-GUJ-1",
+   "weight": 3
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-TAM-2",
+   "weight": 8
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-TAM-1",
+   "weight": 6
+  },
+  {
+   "source": "LAB-KAR-1",
+   "target": "REP-DEL-1",
+   "weight": 4
+  },
+  {
+   "source": "REP-KAR-1",
+   "target": "LAB-KAR-1",
+   "weight": 115
+  },
+  {
+   "source": "REP-KAR-1",
+   "target": "AI-NAT-1",
+   "weight": 96
+  },
+  {
+   "source": "REP-KAR-1",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "REP-KAR-1",
+   "target": "LAB-GUJ-1",
+   "weight": 10
+  },
+  {
+   "source": "REP-KAR-1",
+   "target": "LAB-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "REP-KAR-1",
+   "target": "LAB-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "REP-KAR-2",
+   "target": "AI-NAT-1",
+   "weight": 101
+  },
+  {
+   "source": "REP-KAR-2",
+   "target": "LAB-KAR-1",
+   "weight": 96
+  },
+  {
+   "source": "REP-KAR-2",
+   "target": "LAB-GUJ-1",
+   "weight": 3
+  },
+  {
+   "source": "REP-KAR-2",
+   "target": "LAB-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "REP-KAR-2",
+   "target": "LAB-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "REC-KAR-1",
+   "target": "CEL-NAT-1",
+   "weight": 56
+  },
+  {
+   "source": "REC-KAR-1",
+   "target": "CEL-GUJ-3",
+   "weight": 46
+  },
+  {
+   "source": "REC-KAR-1",
+   "target": "CEL-DEL-4",
+   "weight": 75
+  },
+  {
+   "source": "REC-KAR-1",
+   "target": "CEL-NAT-2",
+   "weight": 82
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-TAM-4",
+   "weight": 17
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-TAM-5",
+   "weight": 20
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-TAM-1",
+   "weight": 18
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-MAH-5",
+   "weight": 3
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-TAM-2",
+   "weight": 42
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-TAM-3",
+   "weight": 7
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-MAH-3",
+   "weight": 4
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-MAH-2",
+   "weight": 5
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-DEL-4",
+   "weight": 2
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-KAR-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-GUJ-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-1",
+   "target": "FLE-GUJ-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-GUJ-3",
+   "weight": 2
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-TAM-4",
+   "weight": 36
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-TAM-3",
+   "weight": 29
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-TAM-2",
+   "weight": 81
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-MAH-3",
+   "weight": 8
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-TAM-1",
+   "weight": 37
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-TAM-5",
+   "weight": 32
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-GUJ-5",
+   "weight": 3
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-MAH-1",
+   "weight": 4
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-MAH-5",
+   "weight": 5
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-KAR-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-DEL-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-DEL-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-GUJ-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-TAM-2",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "AI-NAT-1",
+   "weight": 31
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-TAM-3",
+   "weight": 17
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "INF-TAM-1",
+   "weight": 8
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-TAM-2",
+   "weight": 11
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-TAM-1",
+   "weight": 18
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "LAB-TAM-1",
+   "weight": 18
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "LAB-KAR-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "LAB-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "LAB-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-1",
+   "target": "SER-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-TAM-1",
+   "weight": 41
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "AI-NAT-1",
+   "weight": 59
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-TAM-2",
+   "weight": 26
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-TAM-3",
+   "weight": 32
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "LAB-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "LAB-TAM-1",
+   "weight": 54
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "INF-TAM-1",
+   "weight": 21
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-DEL-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "LAB-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-2",
+   "target": "SER-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "AI-NAT-1",
+   "weight": 14
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "LAB-TAM-1",
+   "weight": 18
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "SER-TAM-3",
+   "weight": 10
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "INF-TAM-1",
+   "weight": 7
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "SER-TAM-2",
+   "weight": 8
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "SER-GUJ-2",
+   "weight": 3
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "SER-TAM-1",
+   "weight": 8
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "SER-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "LAB-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "SER-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "LAB-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "SER-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-3",
+   "target": "SER-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-TAM-3",
+   "weight": 14
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-TAM-1",
+   "weight": 20
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "AI-NAT-1",
+   "weight": 25
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "LAB-TAM-1",
+   "weight": 27
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "INF-TAM-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "LAB-MAH-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-KAR-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-TAM-2",
+   "weight": 9
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "LAB-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "SER-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-4",
+   "target": "LAB-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "SER-TAM-3",
+   "weight": 15
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "AI-NAT-1",
+   "weight": 16
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "SER-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "SER-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "LAB-TAM-1",
+   "weight": 29
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "SER-TAM-1",
+   "weight": 21
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "SER-TAM-2",
+   "weight": 10
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "LAB-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "INF-TAM-1",
+   "weight": 7
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "SER-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "SER-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "LAB-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "SER-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "LAB-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-TAM-5",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-TAM-4",
+   "weight": 19
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-TAM-2",
+   "weight": 35
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-TAM-5",
+   "weight": 18
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-TAM-1",
+   "weight": 18
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-GUJ-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-TAM-3",
+   "weight": 8
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-MAH-5",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "OEM-TAM-2",
+   "weight": 5
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "OEM-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "OEM-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "OEM-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-DEL-3",
+   "weight": 4
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-KAR-4",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "OEM-TAM-1",
+   "weight": 3
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-DEL-5",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-GUJ-4",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-1",
+   "target": "FLE-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-TAM-2",
+   "weight": 23
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-TAM-3",
+   "weight": 7
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "OEM-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-TAM-1",
+   "weight": 10
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-TAM-5",
+   "weight": 10
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "OEM-TAM-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-TAM-4",
+   "weight": 8
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "OEM-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-MAH-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "OEM-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-2",
+   "target": "FLE-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-GUJ-3",
+   "weight": 3
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-DEL-2",
+   "weight": 4
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-TAM-4",
+   "weight": 14
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-TAM-2",
+   "weight": 29
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-TAM-5",
+   "weight": 14
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-TAM-1",
+   "weight": 17
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-TAM-3",
+   "weight": 10
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-DEL-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-DEL-3",
+   "weight": 4
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-KAR-3",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "OEM-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "OEM-TAM-1",
+   "weight": 3
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-KAR-4",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-KAR-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "OEM-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-GUJ-5",
+   "weight": 2
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-DEL-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "OEM-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "FLE-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-TAM-3",
+   "target": "OEM-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REC-NAT-1",
+   "weight": 29
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REC-GUJ-1",
+   "weight": 13
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REC-TAM-1",
+   "weight": 101
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REP-TAM-1",
+   "weight": 34
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REP-TAM-2",
+   "weight": 55
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REC-KAR-1",
+   "weight": 7
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REP-DEL-1",
+   "weight": 4
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REC-MAH-1",
+   "weight": 17
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REP-GUJ-2",
+   "weight": 5
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REP-DEL-2",
+   "weight": 4
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REC-DEL-1",
+   "weight": 10
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REP-KAR-2",
+   "weight": 4
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REP-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REP-GUJ-1",
+   "weight": 3
+  },
+  {
+   "source": "LAB-TAM-1",
+   "target": "REP-MAH-2",
+   "weight": 2
+  },
+  {
+   "source": "REP-TAM-1",
+   "target": "LAB-TAM-1",
+   "weight": 44
+  },
+  {
+   "source": "REP-TAM-1",
+   "target": "AI-NAT-1",
+   "weight": 47
+  },
+  {
+   "source": "REP-TAM-1",
+   "target": "LAB-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "REP-TAM-1",
+   "target": "LAB-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "REP-TAM-2",
+   "target": "AI-NAT-1",
+   "weight": 78
+  },
+  {
+   "source": "REP-TAM-2",
+   "target": "LAB-TAM-1",
+   "weight": 73
+  },
+  {
+   "source": "REP-TAM-2",
+   "target": "LAB-GUJ-1",
+   "weight": 5
+  },
+  {
+   "source": "REP-TAM-2",
+   "target": "LAB-KAR-1",
+   "weight": 7
+  },
+  {
+   "source": "REP-TAM-2",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "REP-TAM-2",
+   "target": "LAB-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "REC-TAM-1",
+   "target": "CEL-GUJ-3",
+   "weight": 18
+  },
+  {
+   "source": "REC-TAM-1",
+   "target": "CEL-NAT-2",
+   "weight": 47
+  },
+  {
+   "source": "REC-TAM-1",
+   "target": "CEL-DEL-4",
+   "weight": 49
+  },
+  {
+   "source": "REC-TAM-1",
+   "target": "CEL-NAT-1",
+   "weight": 32
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-MAH-3",
+   "weight": 54
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-MAH-2",
+   "weight": 17
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-DEL-1",
+   "weight": 4
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-MAH-4",
+   "weight": 17
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-MAH-1",
+   "weight": 42
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-TAM-5",
+   "weight": 2
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-MAH-5",
+   "weight": 30
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-GUJ-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-MAH-1",
+   "target": "FLE-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-MAH-3",
+   "weight": 72
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-MAH-1",
+   "weight": 37
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-MAH-5",
+   "weight": 26
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-MAH-4",
+   "weight": 15
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-MAH-2",
+   "weight": 10
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-KAR-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "OEM-MAH-2",
+   "target": "FLE-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-MAH-3",
+   "weight": 24
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-MAH-2",
+   "weight": 24
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "INF-MAH-1",
+   "weight": 16
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "AI-NAT-1",
+   "weight": 44
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-MAH-1",
+   "weight": 20
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "LAB-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "LAB-MAH-1",
+   "weight": 48
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-KAR-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-GUJ-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "LAB-GUJ-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-DEL-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-GUJ-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-1",
+   "target": "SER-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "LAB-MAH-1",
+   "weight": 23
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "AI-NAT-1",
+   "weight": 16
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "SER-MAH-1",
+   "weight": 9
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "SER-MAH-2",
+   "weight": 9
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "SER-MAH-3",
+   "weight": 13
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "SER-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "INF-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "SER-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "LAB-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-2",
+   "target": "SER-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-MAH-2",
+   "weight": 45
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-MAH-3",
+   "weight": 38
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "AI-NAT-1",
+   "weight": 75
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-MAH-1",
+   "weight": 39
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "LAB-KAR-1",
+   "weight": 5
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "LAB-MAH-1",
+   "weight": 75
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "INF-MAH-1",
+   "weight": 24
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "INF-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-KAR-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-GUJ-2",
+   "weight": 3
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "LAB-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-3",
+   "target": "SER-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "LAB-MAH-1",
+   "weight": 24
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "SER-MAH-2",
+   "weight": 12
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "AI-NAT-1",
+   "weight": 16
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "SER-MAH-1",
+   "weight": 6
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "SER-MAH-3",
+   "weight": 6
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "LAB-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "INF-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "LAB-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "SER-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-4",
+   "target": "SER-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "SER-MAH-1",
+   "weight": 24
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "SER-MAH-3",
+   "weight": 18
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "LAB-MAH-1",
+   "weight": 33
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "AI-NAT-1",
+   "weight": 33
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "SER-MAH-2",
+   "weight": 18
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "LAB-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "INF-MAH-1",
+   "weight": 7
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "SER-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "SER-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "LAB-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "LAB-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "SER-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-MAH-5",
+   "target": "SER-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-MAH-3",
+   "weight": 37
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-MAH-5",
+   "weight": 20
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-MAH-1",
+   "weight": 19
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-MAH-2",
+   "weight": 8
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-MAH-4",
+   "weight": 4
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "OEM-MAH-1",
+   "weight": 5
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "OEM-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "OEM-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "OEM-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "OEM-MAH-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-GUJ-5",
+   "weight": 2
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "OEM-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-DEL-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-DEL-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-KAR-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-MAH-1",
+   "target": "FLE-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-MAH-3",
+   "weight": 38
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-MAH-1",
+   "weight": 22
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-MAH-4",
+   "weight": 11
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-MAH-5",
+   "weight": 15
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-MAH-2",
+   "weight": 9
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-KAR-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "OEM-MAH-2",
+   "weight": 5
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "OEM-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-KAR-2",
+   "weight": 4
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-KAR-3",
+   "weight": 2
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "OEM-MAH-1",
+   "weight": 3
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "OEM-KAR-2",
+   "weight": 3
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "OEM-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-2",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "OEM-MAH-1",
+   "weight": 6
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-MAH-1",
+   "weight": 21
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-MAH-3",
+   "weight": 34
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-MAH-5",
+   "weight": 17
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "OEM-MAH-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-KAR-5",
+   "weight": 2
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-MAH-2",
+   "weight": 13
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-MAH-4",
+   "weight": 5
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "OEM-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "OEM-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "OEM-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-MAH-3",
+   "target": "FLE-TAM-4",
+   "weight": 1
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REC-MAH-1",
+   "weight": 136
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REP-MAH-2",
+   "weight": 53
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REC-TAM-1",
+   "weight": 14
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REC-NAT-1",
+   "weight": 39
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REP-MAH-1",
+   "weight": 85
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REP-GUJ-2",
+   "weight": 3
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REC-GUJ-1",
+   "weight": 9
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REP-KAR-1",
+   "weight": 5
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REC-DEL-1",
+   "weight": 14
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REP-DEL-2",
+   "weight": 14
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REC-KAR-1",
+   "weight": 15
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REP-TAM-1",
+   "weight": 3
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REP-TAM-2",
+   "weight": 8
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REP-KAR-2",
+   "weight": 4
+  },
+  {
+   "source": "LAB-MAH-1",
+   "target": "REP-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "REP-MAH-1",
+   "target": "LAB-MAH-1",
+   "weight": 104
+  },
+  {
+   "source": "REP-MAH-1",
+   "target": "AI-NAT-1",
+   "weight": 89
+  },
+  {
+   "source": "REP-MAH-1",
+   "target": "LAB-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "REP-MAH-1",
+   "target": "LAB-KAR-1",
+   "weight": 8
+  },
+  {
+   "source": "REP-MAH-1",
+   "target": "LAB-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "REP-MAH-1",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "REP-MAH-2",
+   "target": "LAB-MAH-1",
+   "weight": 55
+  },
+  {
+   "source": "REP-MAH-2",
+   "target": "AI-NAT-1",
+   "weight": 55
+  },
+  {
+   "source": "REP-MAH-2",
+   "target": "LAB-GUJ-1",
+   "weight": 5
+  },
+  {
+   "source": "REP-MAH-2",
+   "target": "LAB-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "REP-MAH-2",
+   "target": "LAB-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "REC-MAH-1",
+   "target": "CEL-GUJ-3",
+   "weight": 39
+  },
+  {
+   "source": "REC-MAH-1",
+   "target": "CEL-DEL-4",
+   "weight": 55
+  },
+  {
+   "source": "REC-MAH-1",
+   "target": "CEL-NAT-1",
+   "weight": 44
+  },
+  {
+   "source": "REC-MAH-1",
+   "target": "CEL-NAT-2",
+   "weight": 57
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-GUJ-4",
+   "weight": 41
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-GUJ-2",
+   "weight": 57
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-GUJ-3",
+   "weight": 100
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-TAM-4",
+   "weight": 4
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-GUJ-1",
+   "weight": 28
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-GUJ-5",
+   "weight": 41
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-DEL-3",
+   "weight": 2
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-TAM-5",
+   "weight": 2
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-MAH-3",
+   "weight": 4
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-MAH-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-KAR-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-TAM-2",
+   "weight": 2
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-DEL-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-1",
+   "target": "FLE-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-GUJ-5",
+   "weight": 47
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-GUJ-3",
+   "weight": 99
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-GUJ-2",
+   "weight": 75
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-GUJ-4",
+   "weight": 39
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-DEL-3",
+   "weight": 4
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-MAH-4",
+   "weight": 2
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-TAM-2",
+   "weight": 5
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-GUJ-1",
+   "weight": 38
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-MAH-3",
+   "weight": 9
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-KAR-4",
+   "weight": 2
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-MAH-1",
+   "weight": 6
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-TAM-4",
+   "weight": 2
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-MAH-5",
+   "weight": 3
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-DEL-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-DEL-5",
+   "weight": 2
+  },
+  {
+   "source": "OEM-GUJ-2",
+   "target": "FLE-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "SER-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "SER-GUJ-2",
+   "weight": 17
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "AI-NAT-1",
+   "weight": 26
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "SER-GUJ-1",
+   "weight": 17
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "LAB-GUJ-1",
+   "weight": 34
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "SER-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "SER-GUJ-3",
+   "weight": 8
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "LAB-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "INF-GUJ-1",
+   "weight": 6
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "LAB-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "SER-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "SER-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "SER-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-1",
+   "target": "SER-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "AI-NAT-1",
+   "weight": 58
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-GUJ-1",
+   "weight": 32
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "INF-GUJ-1",
+   "weight": 20
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "LAB-GUJ-1",
+   "weight": 49
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-GUJ-2",
+   "weight": 40
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "LAB-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "LAB-KAR-1",
+   "weight": 7
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-GUJ-3",
+   "weight": 24
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-TAM-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-KAR-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-DEL-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-TAM-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "LAB-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "INF-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-2",
+   "target": "SER-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-TAM-3",
+   "weight": 3
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "INF-GUJ-1",
+   "weight": 32
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "AI-NAT-1",
+   "weight": 87
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "LAB-GUJ-1",
+   "weight": 89
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-GUJ-2",
+   "weight": 63
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-GUJ-1",
+   "weight": 50
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-GUJ-3",
+   "weight": 46
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "INF-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "LAB-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-DEL-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-KAR-2",
+   "weight": 3
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "LAB-KAR-1",
+   "weight": 6
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-MAH-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-3",
+   "target": "SER-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "AI-NAT-1",
+   "weight": 27
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "SER-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "INF-GUJ-1",
+   "weight": 13
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "LAB-GUJ-1",
+   "weight": 38
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "SER-GUJ-2",
+   "weight": 22
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "SER-DEL-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "SER-KAR-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "SER-GUJ-1",
+   "weight": 22
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "SER-GUJ-3",
+   "weight": 15
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "SER-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "LAB-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "SER-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-4",
+   "target": "SER-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "SER-GUJ-2",
+   "weight": 33
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "INF-GUJ-1",
+   "weight": 17
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "SER-GUJ-1",
+   "weight": 21
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "AI-NAT-1",
+   "weight": 35
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "SER-GUJ-3",
+   "weight": 11
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "LAB-GUJ-1",
+   "weight": 35
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "SER-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "SER-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "SER-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "SER-TAM-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "LAB-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "SER-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "INF-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "LAB-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-GUJ-5",
+   "target": "SER-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-GUJ-2",
+   "weight": 31
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-GUJ-3",
+   "weight": 47
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-GUJ-5",
+   "weight": 19
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-TAM-4",
+   "weight": 2
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-DEL-3",
+   "weight": 3
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-DEL-5",
+   "weight": 3
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "OEM-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-GUJ-1",
+   "weight": 16
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "OEM-GUJ-2",
+   "weight": 5
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-GUJ-4",
+   "weight": 19
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-TAM-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "OEM-GUJ-1",
+   "weight": 4
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "OEM-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-MAH-1",
+   "weight": 3
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-KAR-5",
+   "weight": 2
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-MAH-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "OEM-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-1",
+   "target": "FLE-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-GUJ-5",
+   "weight": 31
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-GUJ-3",
+   "weight": 58
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-GUJ-2",
+   "weight": 36
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-GUJ-1",
+   "weight": 17
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-TAM-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-TAM-3",
+   "weight": 3
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "OEM-GUJ-2",
+   "weight": 6
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-DEL-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-GUJ-4",
+   "weight": 19
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "OEM-DEL-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "OEM-GUJ-1",
+   "weight": 5
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-DEL-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-MAH-3",
+   "weight": 3
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "OEM-KAR-2",
+   "weight": 3
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-KAR-3",
+   "weight": 4
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-KAR-5",
+   "weight": 3
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-DEL-4",
+   "weight": 3
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-DEL-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-KAR-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-2",
+   "target": "FLE-MAH-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-GUJ-3",
+   "weight": 42
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "OEM-GUJ-2",
+   "weight": 5
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-GUJ-5",
+   "weight": 10
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "OEM-GUJ-1",
+   "weight": 7
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-GUJ-4",
+   "weight": 14
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-GUJ-2",
+   "weight": 18
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-GUJ-1",
+   "weight": 6
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "OEM-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-DEL-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-TAM-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-DEL-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "OEM-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "FLE-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-GUJ-3",
+   "target": "OEM-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-GUJ-1",
+   "weight": 86
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REC-GUJ-1",
+   "weight": 145
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-TAM-2",
+   "weight": 11
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-DEL-2",
+   "weight": 15
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REC-NAT-1",
+   "weight": 56
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-GUJ-2",
+   "weight": 78
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REC-KAR-1",
+   "weight": 29
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-DEL-1",
+   "weight": 6
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-MAH-2",
+   "weight": 6
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REC-MAH-1",
+   "weight": 16
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REC-TAM-1",
+   "weight": 11
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REC-DEL-1",
+   "weight": 24
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-MAH-1",
+   "weight": 5
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-KAR-1",
+   "weight": 10
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-TAM-1",
+   "weight": 6
+  },
+  {
+   "source": "LAB-GUJ-1",
+   "target": "REP-KAR-2",
+   "weight": 2
+  },
+  {
+   "source": "REP-GUJ-1",
+   "target": "AI-NAT-1",
+   "weight": 79
+  },
+  {
+   "source": "REP-GUJ-1",
+   "target": "LAB-GUJ-1",
+   "weight": 87
+  },
+  {
+   "source": "REP-GUJ-1",
+   "target": "LAB-MAH-1",
+   "weight": 4
+  },
+  {
+   "source": "REP-GUJ-1",
+   "target": "LAB-KAR-1",
+   "weight": 5
+  },
+  {
+   "source": "REP-GUJ-1",
+   "target": "LAB-DEL-1",
+   "weight": 1
+  },
+  {
+   "source": "REP-GUJ-1",
+   "target": "LAB-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "REP-GUJ-2",
+   "target": "AI-NAT-1",
+   "weight": 87
+  },
+  {
+   "source": "REP-GUJ-2",
+   "target": "LAB-GUJ-1",
+   "weight": 83
+  },
+  {
+   "source": "REP-GUJ-2",
+   "target": "LAB-KAR-1",
+   "weight": 15
+  },
+  {
+   "source": "REP-GUJ-2",
+   "target": "LAB-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "REP-GUJ-2",
+   "target": "LAB-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "REC-GUJ-1",
+   "target": "CEL-GUJ-3",
+   "weight": 41
+  },
+  {
+   "source": "REC-GUJ-1",
+   "target": "CEL-DEL-4",
+   "weight": 50
+  },
+  {
+   "source": "REC-GUJ-1",
+   "target": "CEL-NAT-2",
+   "weight": 62
+  },
+  {
+   "source": "REC-GUJ-1",
+   "target": "CEL-NAT-1",
+   "weight": 51
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-DEL-1",
+   "weight": 71
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-DEL-3",
+   "weight": 126
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-DEL-2",
+   "weight": 88
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-DEL-4",
+   "weight": 55
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-DEL-5",
+   "weight": 66
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-MAH-2",
+   "weight": 2
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-MAH-3",
+   "weight": 7
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-MAH-4",
+   "weight": 8
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-TAM-1",
+   "weight": 5
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-TAM-2",
+   "weight": 8
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-GUJ-3",
+   "weight": 6
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-TAM-3",
+   "weight": 4
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-MAH-5",
+   "weight": 4
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-GUJ-2",
+   "weight": 3
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-TAM-4",
+   "weight": 2
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-MAH-1",
+   "weight": 6
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-TAM-5",
+   "weight": 3
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "OEM-DEL-1",
+   "target": "FLE-GUJ-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-DEL-4",
+   "weight": 58
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-DEL-2",
+   "weight": 109
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-DEL-5",
+   "weight": 70
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-DEL-1",
+   "weight": 68
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-DEL-3",
+   "weight": 120
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-MAH-5",
+   "weight": 3
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-TAM-1",
+   "weight": 6
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-MAH-2",
+   "weight": 4
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-MAH-1",
+   "weight": 8
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-MAH-4",
+   "weight": 4
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-GUJ-3",
+   "weight": 8
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-KAR-4",
+   "weight": 1
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-MAH-3",
+   "weight": 9
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-TAM-2",
+   "weight": 6
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-TAM-5",
+   "weight": 2
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-KAR-2",
+   "weight": 2
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-GUJ-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "OEM-DEL-2",
+   "target": "FLE-KAR-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "AI-NAT-1",
+   "weight": 57
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "SER-DEL-3",
+   "weight": 35
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "LAB-DEL-1",
+   "weight": 51
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "SER-KAR-2",
+   "weight": 3
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "SER-DEL-1",
+   "weight": 53
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "SER-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "SER-DEL-2",
+   "weight": 23
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "SER-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "SER-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "INF-DEL-1",
+   "weight": 22
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "LAB-KAR-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "LAB-MAH-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "LAB-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "SER-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "SER-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "LAB-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-1",
+   "target": "INF-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-DEL-1",
+   "weight": 64
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-TAM-3",
+   "weight": 4
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "LAB-DEL-1",
+   "weight": 87
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-DEL-2",
+   "weight": 38
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-DEL-3",
+   "weight": 40
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "AI-NAT-1",
+   "weight": 73
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-KAR-1",
+   "weight": 5
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "INF-DEL-1",
+   "weight": 24
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-KAR-2",
+   "weight": 8
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-TAM-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "LAB-GUJ-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-TAM-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "LAB-KAR-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "INF-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "SER-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "LAB-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-2",
+   "target": "INF-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-DEL-1",
+   "weight": 75
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "LAB-DEL-1",
+   "weight": 93
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "INF-DEL-1",
+   "weight": 42
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-DEL-3",
+   "weight": 45
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-DEL-2",
+   "weight": 34
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "AI-NAT-1",
+   "weight": 86
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "LAB-GUJ-1",
+   "weight": 5
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-GUJ-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "LAB-KAR-1",
+   "weight": 10
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-KAR-1",
+   "weight": 6
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-TAM-3",
+   "weight": 6
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "LAB-MAH-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "INF-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-KAR-3",
+   "weight": 4
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-MAH-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-KAR-2",
+   "weight": 10
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-TAM-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "LAB-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-3",
+   "target": "SER-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "AI-NAT-1",
+   "weight": 51
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "LAB-DEL-1",
+   "weight": 32
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "SER-DEL-3",
+   "weight": 22
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "INF-DEL-1",
+   "weight": 21
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "SER-DEL-2",
+   "weight": 22
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "SER-DEL-1",
+   "weight": 27
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "LAB-KAR-1",
+   "weight": 7
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "SER-KAR-2",
+   "weight": 3
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "SER-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "SER-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "LAB-GUJ-1",
+   "weight": 4
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "SER-GUJ-2",
+   "weight": 3
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "SER-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-4",
+   "target": "SER-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-DEL-2",
+   "weight": 28
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "INF-DEL-1",
+   "weight": 16
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "AI-NAT-1",
+   "weight": 41
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-DEL-1",
+   "weight": 55
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "LAB-DEL-1",
+   "weight": 53
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-GUJ-1",
+   "weight": 3
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-DEL-3",
+   "weight": 22
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-KAR-3",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-KAR-2",
+   "weight": 3
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "LAB-KAR-1",
+   "weight": 7
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "LAB-GUJ-1",
+   "weight": 7
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "LAB-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "LAB-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "INF-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "FLE-DEL-5",
+   "target": "SER-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-DEL-2",
+   "weight": 60
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-DEL-3",
+   "weight": 73
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-DEL-1",
+   "weight": 51
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-DEL-5",
+   "weight": 49
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "OEM-DEL-2",
+   "weight": 7
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-GUJ-4",
+   "weight": 3
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-DEL-4",
+   "weight": 26
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-TAM-2",
+   "weight": 4
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-GUJ-3",
+   "weight": 4
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "OEM-DEL-1",
+   "weight": 7
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-TAM-5",
+   "weight": 2
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-KAR-3",
+   "weight": 4
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-KAR-5",
+   "weight": 3
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-TAM-4",
+   "weight": 2
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "OEM-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "OEM-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-KAR-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-GUJ-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-TAM-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-1",
+   "target": "FLE-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-DEL-2",
+   "weight": 34
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-DEL-5",
+   "weight": 25
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-DEL-3",
+   "weight": 32
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-DEL-1",
+   "weight": 23
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-KAR-3",
+   "weight": 2
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "OEM-DEL-2",
+   "weight": 6
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-DEL-4",
+   "weight": 20
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-MAH-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "OEM-DEL-1",
+   "weight": 4
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "OEM-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "OEM-TAM-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-GUJ-2",
+   "weight": 2
+  },
+  {
+   "source": "SER-DEL-2",
+   "target": "FLE-GUJ-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-DEL-2",
+   "weight": 37
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "OEM-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-DEL-3",
+   "weight": 42
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-DEL-1",
+   "weight": 30
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "OEM-DEL-2",
+   "weight": 8
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-DEL-4",
+   "weight": 21
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-DEL-5",
+   "weight": 20
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "OEM-DEL-1",
+   "weight": 6
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-TAM-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-TAM-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "OEM-KAR-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-GUJ-3",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "OEM-GUJ-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-GUJ-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-MAH-4",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-MAH-1",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-KAR-5",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-KAR-2",
+   "weight": 1
+  },
+  {
+   "source": "SER-DEL-3",
+   "target": "FLE-KAR-3",
+   "weight": 1
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-DEL-2",
+   "weight": 163
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REC-NAT-1",
+   "weight": 57
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REC-DEL-1",
+   "weight": 236
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REC-KAR-1",
+   "weight": 25
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REC-TAM-1",
+   "weight": 8
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-DEL-1",
+   "weight": 52
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REC-GUJ-1",
+   "weight": 12
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REC-MAH-1",
+   "weight": 13
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-MAH-2",
+   "weight": 2
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-GUJ-1",
+   "weight": 2
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-GUJ-2",
+   "weight": 5
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-TAM-2",
+   "weight": 6
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-MAH-1",
+   "weight": 3
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-KAR-1",
+   "weight": 4
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-KAR-2",
+   "weight": 4
+  },
+  {
+   "source": "LAB-DEL-1",
+   "target": "REP-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "REP-DEL-1",
+   "target": "AI-NAT-1",
+   "weight": 46
+  },
+  {
+   "source": "REP-DEL-1",
+   "target": "LAB-DEL-1",
+   "weight": 65
+  },
+  {
+   "source": "REP-DEL-1",
+   "target": "LAB-GUJ-1",
+   "weight": 4
+  },
+  {
+   "source": "REP-DEL-1",
+   "target": "LAB-KAR-1",
+   "weight": 7
+  },
+  {
+   "source": "REP-DEL-1",
+   "target": "LAB-MAH-1",
+   "weight": 2
+  },
+  {
+   "source": "REP-DEL-2",
+   "target": "AI-NAT-1",
+   "weight": 170
+  },
+  {
+   "source": "REP-DEL-2",
+   "target": "LAB-DEL-1",
+   "weight": 202
+  },
+  {
+   "source": "REP-DEL-2",
+   "target": "LAB-KAR-1",
+   "weight": 9
+  },
+  {
+   "source": "REP-DEL-2",
+   "target": "LAB-GUJ-1",
+   "weight": 8
+  },
+  {
+   "source": "REP-DEL-2",
+   "target": "LAB-TAM-1",
+   "weight": 2
+  },
+  {
+   "source": "REP-DEL-2",
+   "target": "LAB-MAH-1",
+   "weight": 4
+  },
+  {
+   "source": "REC-DEL-1",
+   "target": "CEL-NAT-2",
+   "weight": 93
+  },
+  {
+   "source": "REC-DEL-1",
+   "target": "CEL-NAT-1",
+   "weight": 63
+  },
+  {
+   "source": "REC-DEL-1",
+   "target": "CEL-DEL-4",
+   "weight": 81
+  },
+  {
+   "source": "REC-DEL-1",
+   "target": "CEL-GUJ-3",
+   "weight": 56
+  }
+ ],
+ "communities": [
+  {
+   "id": 0,
+   "size": 18,
+   "main_region": "Delhi NCR",
+   "region_share": 0.222,
+   "regions": {
+    "National": 2,
+    "Delhi NCR": 4,
+    "Gujarat": 4,
+    "Karnataka": 4,
+    "Tamil Nadu": 4
+   },
+   "roles": {
+    "ai": 1,
+    "repurposer": 8,
+    "lab": 4,
+    "recycler": 5
+   },
+   "internal_share": 0.714,
+   "top": "AI-NAT-1"
+  },
+  {
+   "id": 1,
+   "size": 13,
+   "main_region": "Karnataka",
+   "region_share": 0.846,
+   "regions": {
+    "Karnataka": 11,
+    "National": 2
+   },
+   "roles": {
+    "fleet": 5,
+    "cellmaker": 2,
+    "service": 3,
+    "informal": 1,
+    "oem": 2
+   },
+   "internal_share": 0.633,
+   "top": "OEM-KAR-2"
+  },
+  {
+   "id": 2,
+   "size": 12,
+   "main_region": "Delhi NCR",
+   "region_share": 1.0,
+   "regions": {
+    "Delhi NCR": 12
+   },
+   "roles": {
+    "fleet": 5,
+    "cellmaker": 1,
+    "service": 3,
+    "oem": 2,
+    "informal": 1
+   },
+   "internal_share": 0.699,
+   "top": "CEL-DEL-4"
+  },
+  {
+   "id": 3,
+   "size": 12,
+   "main_region": "Gujarat",
+   "region_share": 1.0,
+   "regions": {
+    "Gujarat": 12
+   },
+   "roles": {
+    "fleet": 5,
+    "service": 3,
+    "cellmaker": 1,
+    "informal": 1,
+    "oem": 2
+   },
+   "internal_share": 0.694,
+   "top": "CEL-GUJ-3"
+  },
+  {
+   "id": 4,
+   "size": 15,
+   "main_region": "Maharashtra",
+   "region_share": 1.0,
+   "regions": {
+    "Maharashtra": 15
+   },
+   "roles": {
+    "service": 3,
+    "fleet": 5,
+    "lab": 1,
+    "oem": 2,
+    "repurposer": 2,
+    "informal": 1,
+    "recycler": 1
+   },
+   "internal_share": 0.638,
+   "top": "LAB-MAH-1"
+  },
+  {
+   "id": 5,
+   "size": 11,
+   "main_region": "Tamil Nadu",
+   "region_share": 1.0,
+   "regions": {
+    "Tamil Nadu": 11
+   },
+   "roles": {
+    "fleet": 5,
+    "oem": 2,
+    "service": 3,
+    "informal": 1
+   },
+   "internal_share": 0.63,
+   "top": "FLE-TAM-2"
+  }
+ ],
+ "distribution": {
+  "in": [
+   {
+    "k": 51.0,
+    "p": 1.0
+   },
+   {
+    "k": 56.0,
+    "p": 0.9877
+   },
+   {
+    "k": 71.0,
+    "p": 0.9753
+   },
+   {
+    "k": 76.0,
+    "p": 0.963
+   },
+   {
+    "k": 77.0,
+    "p": 0.9383
+   },
+   {
+    "k": 94.0,
+    "p": 0.9259
+   },
+   {
+    "k": 96.0,
+    "p": 0.9136
+   },
+   {
+    "k": 109.0,
+    "p": 0.9012
+   },
+   {
+    "k": 111.0,
+    "p": 0.8889
+   },
+   {
+    "k": 112.0,
+    "p": 0.8765
+   },
+   {
+    "k": 113.0,
+    "p": 0.8642
+   },
+   {
+    "k": 114.0,
+    "p": 0.8519
+   },
+   {
+    "k": 118.0,
+    "p": 0.8395
+   },
+   {
+    "k": 120.0,
+    "p": 0.8148
+   },
+   {
+    "k": 121.0,
+    "p": 0.8025
+   },
+   {
+    "k": 122.0,
+    "p": 0.7901
+   },
+   {
+    "k": 124.0,
+    "p": 0.7778
+   },
+   {
+    "k": 126.0,
+    "p": 0.7654
+   },
+   {
+    "k": 127.0,
+    "p": 0.7407
+   },
+   {
+    "k": 130.0,
+    "p": 0.7284
+   },
+   {
+    "k": 133.0,
+    "p": 0.716
+   },
+   {
+    "k": 139.0,
+    "p": 0.7037
+   },
+   {
+    "k": 142.0,
+    "p": 0.6914
+   },
+   {
+    "k": 151.0,
+    "p": 0.679
+   },
+   {
+    "k": 158.0,
+    "p": 0.6667
+   },
+   {
+    "k": 163.0,
+    "p": 0.6543
+   },
+   {
+    "k": 166.0,
+    "p": 0.642
+   },
+   {
+    "k": 168.0,
+    "p": 0.6173
+   },
+   {
+    "k": 171.0,
+    "p": 0.6049
+   },
+   {
+    "k": 177.0,
+    "p": 0.5926
+   },
+   {
+    "k": 178.0,
+    "p": 0.5802
+   },
+   {
+    "k": 185.0,
+    "p": 0.5679
+   },
+   {
+    "k": 189.0,
+    "p": 0.5556
+   },
+   {
+    "k": 196.0,
+    "p": 0.5432
+   },
+   {
+    "k": 201.0,
+    "p": 0.5309
+   },
+   {
+    "k": 202.0,
+    "p": 0.5185
+   },
+   {
+    "k": 205.0,
+    "p": 0.5062
+   },
+   {
+    "k": 206.0,
+    "p": 0.4938
+   },
+   {
+    "k": 225.0,
+    "p": 0.4815
+   },
+   {
+    "k": 237.0,
+    "p": 0.4691
+   },
+   {
+    "k": 240.0,
+    "p": 0.4568
+   },
+   {
+    "k": 247.0,
+    "p": 0.4444
+   },
+   {
+    "k": 248.0,
+    "p": 0.4321
+   },
+   {
+    "k": 250.0,
+    "p": 0.4198
+   },
+   {
+    "k": 251.0,
+    "p": 0.3951
+   },
+   {
+    "k": 261.0,
+    "p": 0.3827
+   },
+   {
+    "k": 284.0,
+    "p": 0.3704
+   },
+   {
+    "k": 290.0,
+    "p": 0.3457
+   },
+   {
+    "k": 292.0,
+    "p": 0.3333
+   },
+   {
+    "k": 293.0,
+    "p": 0.321
+   },
+   {
+    "k": 294.0,
+    "p": 0.3086
+   },
+   {
+    "k": 309.0,
+    "p": 0.2963
+   },
+   {
+    "k": 314.0,
+    "p": 0.284
+   },
+   {
+    "k": 321.0,
+    "p": 0.2716
+   },
+   {
+    "k": 332.0,
+    "p": 0.2593
+   },
+   {
+    "k": 339.0,
+    "p": 0.2469
+   },
+   {
+    "k": 363.0,
+    "p": 0.2346
+   },
+   {
+    "k": 366.0,
+    "p": 0.2099
+   },
+   {
+    "k": 395.0,
+    "p": 0.1975
+   },
+   {
+    "k": 397.0,
+    "p": 0.1852
+   },
+   {
+    "k": 399.0,
+    "p": 0.1728
+   },
+   {
+    "k": 403.0,
+    "p": 0.1605
+   },
+   {
+    "k": 408.0,
+    "p": 0.1481
+   },
+   {
+    "k": 435.0,
+    "p": 0.1358
+   },
+   {
+    "k": 438.0,
+    "p": 0.1235
+   },
+   {
+    "k": 467.0,
+    "p": 0.1111
+   },
+   {
+    "k": 487.0,
+    "p": 0.0988
+   },
+   {
+    "k": 506.0,
+    "p": 0.0864
+   },
+   {
+    "k": 515.0,
+    "p": 0.0741
+   },
+   {
+    "k": 544.0,
+    "p": 0.0617
+   },
+   {
+    "k": 594.0,
+    "p": 0.0494
+   },
+   {
+    "k": 643.0,
+    "p": 0.037
+   },
+   {
+    "k": 767.0,
+    "p": 0.0247
+   },
+   {
+    "k": 2008.0,
+    "p": 0.0123
+   }
+  ],
+  "out": [
+   {
+    "k": 71.0,
+    "p": 1.0
+   },
+   {
+    "k": 76.0,
+    "p": 0.9868
+   },
+   {
+    "k": 77.0,
+    "p": 0.9605
+   },
+   {
+    "k": 96.0,
+    "p": 0.9474
+   },
+   {
+    "k": 109.0,
+    "p": 0.9342
+   },
+   {
+    "k": 111.0,
+    "p": 0.9211
+   },
+   {
+    "k": 112.0,
+    "p": 0.9079
+   },
+   {
+    "k": 113.0,
+    "p": 0.8947
+   },
+   {
+    "k": 114.0,
+    "p": 0.8816
+   },
+   {
+    "k": 118.0,
+    "p": 0.8684
+   },
+   {
+    "k": 120.0,
+    "p": 0.8421
+   },
+   {
+    "k": 121.0,
+    "p": 0.8289
+   },
+   {
+    "k": 122.0,
+    "p": 0.8158
+   },
+   {
+    "k": 124.0,
+    "p": 0.8026
+   },
+   {
+    "k": 126.0,
+    "p": 0.7895
+   },
+   {
+    "k": 130.0,
+    "p": 0.7763
+   },
+   {
+    "k": 133.0,
+    "p": 0.7632
+   },
+   {
+    "k": 139.0,
+    "p": 0.75
+   },
+   {
+    "k": 142.0,
+    "p": 0.7368
+   },
+   {
+    "k": 146.0,
+    "p": 0.7237
+   },
+   {
+    "k": 151.0,
+    "p": 0.7105
+   },
+   {
+    "k": 158.0,
+    "p": 0.6974
+   },
+   {
+    "k": 163.0,
+    "p": 0.6842
+   },
+   {
+    "k": 166.0,
+    "p": 0.6711
+   },
+   {
+    "k": 168.0,
+    "p": 0.6447
+   },
+   {
+    "k": 171.0,
+    "p": 0.6316
+   },
+   {
+    "k": 177.0,
+    "p": 0.6184
+   },
+   {
+    "k": 178.0,
+    "p": 0.6053
+   },
+   {
+    "k": 185.0,
+    "p": 0.5921
+   },
+   {
+    "k": 189.0,
+    "p": 0.5789
+   },
+   {
+    "k": 195.0,
+    "p": 0.5658
+   },
+   {
+    "k": 196.0,
+    "p": 0.5526
+   },
+   {
+    "k": 201.0,
+    "p": 0.5395
+   },
+   {
+    "k": 202.0,
+    "p": 0.5263
+   },
+   {
+    "k": 203.0,
+    "p": 0.5132
+   },
+   {
+    "k": 204.0,
+    "p": 0.5
+   },
+   {
+    "k": 205.0,
+    "p": 0.4868
+   },
+   {
+    "k": 206.0,
+    "p": 0.4737
+   },
+   {
+    "k": 225.0,
+    "p": 0.4605
+   },
+   {
+    "k": 240.0,
+    "p": 0.4474
+   },
+   {
+    "k": 247.0,
+    "p": 0.4342
+   },
+   {
+    "k": 248.0,
+    "p": 0.4211
+   },
+   {
+    "k": 250.0,
+    "p": 0.4079
+   },
+   {
+    "k": 251.0,
+    "p": 0.3816
+   },
+   {
+    "k": 259.0,
+    "p": 0.3684
+   },
+   {
+    "k": 261.0,
+    "p": 0.3553
+   },
+   {
+    "k": 284.0,
+    "p": 0.3421
+   },
+   {
+    "k": 290.0,
+    "p": 0.3289
+   },
+   {
+    "k": 293.0,
+    "p": 0.3158
+   },
+   {
+    "k": 294.0,
+    "p": 0.2895
+   },
+   {
+    "k": 309.0,
+    "p": 0.2763
+   },
+   {
+    "k": 314.0,
+    "p": 0.2632
+   },
+   {
+    "k": 321.0,
+    "p": 0.25
+   },
+   {
+    "k": 332.0,
+    "p": 0.2368
+   },
+   {
+    "k": 339.0,
+    "p": 0.2237
+   },
+   {
+    "k": 363.0,
+    "p": 0.2105
+   },
+   {
+    "k": 395.0,
+    "p": 0.1974
+   },
+   {
+    "k": 397.0,
+    "p": 0.1842
+   },
+   {
+    "k": 403.0,
+    "p": 0.1711
+   },
+   {
+    "k": 435.0,
+    "p": 0.1579
+   },
+   {
+    "k": 467.0,
+    "p": 0.1447
+   },
+   {
+    "k": 487.0,
+    "p": 0.1316
+   },
+   {
+    "k": 506.0,
+    "p": 0.1184
+   },
+   {
+    "k": 594.0,
+    "p": 0.1053
+   },
+   {
+    "k": 643.0,
+    "p": 0.0921
+   },
+   {
+    "k": 655.0,
+    "p": 0.0789
+   },
+   {
+    "k": 657.0,
+    "p": 0.0658
+   },
+   {
+    "k": 767.0,
+    "p": 0.0526
+   },
+   {
+    "k": 833.0,
+    "p": 0.0395
+   },
+   {
+    "k": 855.0,
+    "p": 0.0263
+   },
+   {
+    "k": 2008.0,
+    "p": 0.0132
+   }
+  ],
+  "total": [
+   {
+    "k": 51.0,
+    "p": 1.0
+   },
+   {
+    "k": 56.0,
+    "p": 0.9877
+   },
+   {
+    "k": 94.0,
+    "p": 0.9753
+   },
+   {
+    "k": 126.0,
+    "p": 0.963
+   },
+   {
+    "k": 127.0,
+    "p": 0.9506
+   },
+   {
+    "k": 142.0,
+    "p": 0.9383
+   },
+   {
+    "k": 152.0,
+    "p": 0.9259
+   },
+   {
+    "k": 154.0,
+    "p": 0.9012
+   },
+   {
+    "k": 192.0,
+    "p": 0.8889
+   },
+   {
+    "k": 218.0,
+    "p": 0.8765
+   },
+   {
+    "k": 222.0,
+    "p": 0.8642
+   },
+   {
+    "k": 224.0,
+    "p": 0.8519
+   },
+   {
+    "k": 226.0,
+    "p": 0.8395
+   },
+   {
+    "k": 228.0,
+    "p": 0.8272
+   },
+   {
+    "k": 236.0,
+    "p": 0.8148
+   },
+   {
+    "k": 240.0,
+    "p": 0.7901
+   },
+   {
+    "k": 242.0,
+    "p": 0.7778
+   },
+   {
+    "k": 244.0,
+    "p": 0.7654
+   },
+   {
+    "k": 248.0,
+    "p": 0.7531
+   },
+   {
+    "k": 252.0,
+    "p": 0.7407
+   },
+   {
+    "k": 260.0,
+    "p": 0.7284
+   },
+   {
+    "k": 266.0,
+    "p": 0.716
+   },
+   {
+    "k": 278.0,
+    "p": 0.7037
+   },
+   {
+    "k": 284.0,
+    "p": 0.6914
+   },
+   {
+    "k": 302.0,
+    "p": 0.679
+   },
+   {
+    "k": 316.0,
+    "p": 0.6667
+   },
+   {
+    "k": 326.0,
+    "p": 0.6543
+   },
+   {
+    "k": 332.0,
+    "p": 0.642
+   },
+   {
+    "k": 336.0,
+    "p": 0.6173
+   },
+   {
+    "k": 342.0,
+    "p": 0.6049
+   },
+   {
+    "k": 354.0,
+    "p": 0.5926
+   },
+   {
+    "k": 356.0,
+    "p": 0.5802
+   },
+   {
+    "k": 370.0,
+    "p": 0.5679
+   },
+   {
+    "k": 378.0,
+    "p": 0.5556
+   },
+   {
+    "k": 392.0,
+    "p": 0.5432
+   },
+   {
+    "k": 402.0,
+    "p": 0.5309
+   },
+   {
+    "k": 404.0,
+    "p": 0.5185
+   },
+   {
+    "k": 410.0,
+    "p": 0.5062
+   },
+   {
+    "k": 412.0,
+    "p": 0.4938
+   },
+   {
+    "k": 430.0,
+    "p": 0.4815
+   },
+   {
+    "k": 450.0,
+    "p": 0.4691
+   },
+   {
+    "k": 480.0,
+    "p": 0.4568
+   },
+   {
+    "k": 494.0,
+    "p": 0.4444
+   },
+   {
+    "k": 496.0,
+    "p": 0.4321
+   },
+   {
+    "k": 500.0,
+    "p": 0.4198
+   },
+   {
+    "k": 502.0,
+    "p": 0.3951
+   },
+   {
+    "k": 522.0,
+    "p": 0.3827
+   },
+   {
+    "k": 561.0,
+    "p": 0.3704
+   },
+   {
+    "k": 568.0,
+    "p": 0.358
+   },
+   {
+    "k": 580.0,
+    "p": 0.3457
+   },
+   {
+    "k": 586.0,
+    "p": 0.3333
+   },
+   {
+    "k": 588.0,
+    "p": 0.321
+   },
+   {
+    "k": 603.0,
+    "p": 0.3086
+   },
+   {
+    "k": 618.0,
+    "p": 0.2963
+   },
+   {
+    "k": 628.0,
+    "p": 0.284
+   },
+   {
+    "k": 641.0,
+    "p": 0.2716
+   },
+   {
+    "k": 642.0,
+    "p": 0.2593
+   },
+   {
+    "k": 664.0,
+    "p": 0.2469
+   },
+   {
+    "k": 678.0,
+    "p": 0.2346
+   },
+   {
+    "k": 726.0,
+    "p": 0.2222
+   },
+   {
+    "k": 774.0,
+    "p": 0.2099
+   },
+   {
+    "k": 790.0,
+    "p": 0.1975
+   },
+   {
+    "k": 794.0,
+    "p": 0.1852
+   },
+   {
+    "k": 806.0,
+    "p": 0.1728
+   },
+   {
+    "k": 837.0,
+    "p": 0.1605
+   },
+   {
+    "k": 870.0,
+    "p": 0.1481
+   },
+   {
+    "k": 894.0,
+    "p": 0.1358
+   },
+   {
+    "k": 934.0,
+    "p": 0.1235
+   },
+   {
+    "k": 947.0,
+    "p": 0.1111
+   },
+   {
+    "k": 974.0,
+    "p": 0.0988
+   },
+   {
+    "k": 1012.0,
+    "p": 0.0864
+   },
+   {
+    "k": 1188.0,
+    "p": 0.0741
+   },
+   {
+    "k": 1196.0,
+    "p": 0.0617
+   },
+   {
+    "k": 1263.0,
+    "p": 0.0494
+   },
+   {
+    "k": 1286.0,
+    "p": 0.037
+   },
+   {
+    "k": 1534.0,
+    "p": 0.0247
+   },
+   {
+    "k": 4016.0,
+    "p": 0.0123
+   }
+  ]
+ },
+ "mixing": {
+  "roles": [
+   "cellmaker",
+   "oem",
+   "fleet",
+   "service",
+   "ai",
+   "lab",
+   "repurposer",
+   "recycler",
+   "informal"
+  ],
+  "matrix": [
+   [
+    0,
+    3000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    3205,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    2448,
+    1160,
+    1386,
+    0,
+    0,
+    454
+   ],
+   [
+    0,
+    205,
+    2243,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    861,
+    1147,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1037,
+    1399,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    848,
+    1050,
+    0,
+    0,
+    0
+   ],
+   [
+    1300,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "resilience": {
+  "fraction": [
+   0.0,
+   0.025,
+   0.049,
+   0.074,
+   0.099,
+   0.123,
+   0.148,
+   0.173,
+   0.198,
+   0.222,
+   0.247,
+   0.272,
+   0.296
+  ],
+  "curves": {
+   "Highest strength first": {
+    "reach": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.919,
+     0.919,
+     0.846,
+     0.7813,
+     0.7813,
+     0.7213,
+     0.661
+    ],
+    "largest": [
+     1.0,
+     0.9753,
+     0.9506,
+     0.9259,
+     0.9012,
+     0.8765,
+     0.8519,
+     0.8272,
+     0.8025,
+     0.7778,
+     0.7531,
+     0.7284,
+     0.7037
+    ]
+   },
+   "Highest betweenness first": {
+    "reach": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "largest": [
+     1.0,
+     0.9753,
+     0.9506,
+     0.9259,
+     0.9012,
+     0.8765,
+     0.6543,
+     0.6543,
+     0.6543,
+     0.6543,
+     0.6296,
+     0.6049,
+     0.5802
+    ]
+   },
+   "Random failure": {
+    "reach": [
+     1.0,
+     0.9674,
+     0.9429,
+     0.9176,
+     0.8904,
+     0.8743,
+     0.8513,
+     0.8302,
+     0.8056,
+     0.7847,
+     0.7558,
+     0.7285,
+     0.7068
+    ],
+    "largest": [
+     1.0,
+     0.9753,
+     0.9506,
+     0.9259,
+     0.9012,
+     0.8765,
+     0.8519,
+     0.8272,
+     0.8025,
+     0.7778,
+     0.7531,
+     0.7284,
+     0.7037
+    ]
+   }
+  }
+ },
+ "top": {
+  "betweenness": [
+   "AI-NAT-1",
+   "REC-DEL-1",
+   "CEL-NAT-2",
+   "CEL-DEL-4",
+   "OEM-KAR-2",
+   "CEL-GUJ-3",
+   "FLE-GUJ-3",
+   "FLE-TAM-2"
+  ],
+  "pagerank": [
+   "AI-NAT-1",
+   "CEL-NAT-2",
+   "CEL-DEL-4",
+   "LAB-KAR-1",
+   "OEM-KAR-2",
+   "LAB-DEL-1",
+   "CEL-NAT-1",
+   "LAB-GUJ-1"
+  ],
+  "closeness": [
+   "AI-NAT-1",
+   "LAB-GUJ-1",
+   "LAB-KAR-1",
+   "OEM-KAR-2",
+   "LAB-MAH-1",
+   "OEM-DEL-2",
+   "FLE-DEL-3",
+   "OEM-DEL-1"
+  ],
+  "hub": [
+   "AI-NAT-1",
+   "LAB-DEL-1",
+   "LAB-KAR-1",
+   "LAB-GUJ-1",
+   "LAB-MAH-1",
+   "LAB-TAM-1",
+   "CEL-DEL-4",
+   "CEL-GUJ-3"
+  ],
+  "authority": [
+   "REC-DEL-1",
+   "REC-KAR-1",
+   "REC-NAT-1",
+   "REP-DEL-2",
+   "REC-GUJ-1",
+   "REC-MAH-1",
+   "REC-TAM-1",
+   "REP-KAR-1"
+  ],
+  "strength": [
+   "AI-NAT-1",
+   "OEM-KAR-2",
+   "LAB-KAR-1",
+   "CEL-NAT-2",
+   "CEL-DEL-4",
+   "LAB-DEL-1",
+   "LAB-GUJ-1",
+   "OEM-DEL-2"
+  ]
+ }
+}

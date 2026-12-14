@@ -11,7 +11,7 @@ Version 1.0 was an analysis pipeline with a dashboard. Version 1.1 turns it into
 | Network analysis | `batterylife/service/network.py` | Hand-off and process networks with centrality measures (NetworkX) |
 | Explainability | `batterylife/service/explain.py` | Permutation importance of the SOH models on unseen cells |
 | PDF passport | `batterylife/service/passport_pdf.py` | Printable passport with a QR code |
-| CI | `.github/workflows/tests.yml` | Runs the 102 tests on every push |
+| CI | `.github/workflows/tests.yml` | Runs the 116 tests on every push |
 | Container | `Dockerfile`, `docker-compose.yml` | One command to run the website and API |
 
 ## 1. Architecture
@@ -90,6 +90,7 @@ POST /api/v1/passports/{id}/verify  run the six integrity checks
 GET  /api/v1/passports/{id}/pdf     printable passport with QR code
 POST /api/v1/passports/{id}/events  record a lifecycle event     (role-specific)
 GET  /api/v1/network                network measures
+GET  /api/v1/network/ecosystem      ecosystem-scale simulated network (communities, resilience)
 GET  /api/v1/audit                  audit log                    (regulator)
 ```
 
@@ -117,7 +118,18 @@ Limits to state honestly:
 - The trend forecasts are rough. On the laboratory cells these two methods were off by 50 to 80 cycles on NASA cells (life about 72) and 145 to 390 on CALCE cells (life about 578). The learned RUL model (8 and 47 cycles) needs training data for the cell type, so it is not used for uploads.
 - The AI estimate applies only to cells like the NASA or CALCE ones. For other cells, measured capacity is required.
 - The single-cell sample is a real NASA cell that is in the training data, so its AI-versus-measured gap is optimistic. The result says so.
+- A Windows battery report gives the laptop's own estimate of full-charge capacity, which can be a few percent off; the health range is ±3% for reports.
 - The fleet sample is synthetic.
+
+### A real battery: a laptop's battery report
+
+Any Windows laptop can describe its own battery: `powercfg /batteryreport /output battery-report.html`. Upload that file on the Assess page (or `POST /api/v1/uploads`; no rated capacity is needed). It is read by `batterylife/service/battery_report.py`:
+- design capacity, full-charge capacity now, cycle count and the capacity history are read; the serial number is not
+- health is full-charge capacity over design capacity, using the latest reading, with a ±3% range for the laptop's fuel-gauge error
+- history periods are placed on a cycle axis in proportion to elapsed time (assuming even use), so the same trend forecast and grade apply; if the laptop gives no cycle count, the grade uses health only
+- a signed passport is issued, as for any upload
+
+From the command line: `python -m batterylife battery-report battery-report.html`. The hosted website reads reports in the browser. A sample in the report's layout is in `data/samples/` (its figures are illustrative).
 
 ## 6. Network analysis
 
@@ -145,6 +157,41 @@ Findings:
 
 Limit: the network is small (6 actors, 9 batteries), and the surrounding actors are simulated, as stated in the final report. The method is general and updates automatically as passports are added.
 
+## 6a. Ecosystem-scale network (simulated)
+
+The study network is too small for community detection or resilience analysis, so `batterylife/service/ecosystem.py` simulates the passport events of a regional EV battery ecosystem and applies the full set of measures. Run it with `python -m batterylife ecosystem`; the API serves it at `GET /api/v1/network/ecosystem`, and the Network page shows it with a button to re-run with another size or seed.
+
+**Simulation.** 81 actors in five regions (Karnataka, Tamil Nadu, Maharashtra, Gujarat, Delhi NCR) plus national ones: cell makers, vehicle makers, fleet operators, service centres, one national AI assessment platform, regional test labs, repurposers, recyclers and informal collectors. Each of 3,000 batteries follows a lifecycle: cell maker to OEM to fleet, service visits (with warranty returns to the OEM), then assessment, second life and recycling, with recovered material going back to a cell maker. 15% leak to informal collectors. Partners are chosen by market share (a few large firms, many small) and a strong preference for the same region (85%). Every change of custody is a signed hand-off, so the network is built exactly as in section 6. All rates and shares are assumptions.
+
+**Size.** 81 actors, 1,119 directed links, 21,743 hand-offs. Density 0.1727, reciprocity 0.5308, clustering 0.1221, average path 1.933 steps, diameter 4.
+
+| Measure | Value | Reading |
+| --- | --- | --- |
+| Strength Gini; share of the top 10% | 0.389; 29% | Hand-offs are concentrated in a few large actors |
+| Communities (Louvain); modularity | 6; 0.469 (greedy: 6, 0.463) | Clear community structure (above 0.3) |
+| NMI of communities with regions; with roles | 0.746; 0.273 | Communities follow geography more than job |
+| Assortativity by region; by role | 0.116; -0.303 | Weak regional homophily; hand-offs cross roles |
+
+Most central actors (by betweenness, weighted by hand-offs):
+
+| Actor | Role, region | Strength | Betweenness | Closeness | PageRank | Constraint |
+| --- | --- | --- | --- | --- | --- | --- |
+| AI-NAT-1 | AI assessment platform, National | 4,016 | 0.570 | 0.672 | 0.082 | 0.039 |
+| REC-DEL-1 | Recycler, Delhi NCR | 837 | 0.459 | 0.471 | 0.021 | 0.197 |
+| CEL-NAT-2 | Cell manufacturer, National | 1,263 | 0.359 | 0.503 | 0.030 | 0.095 |
+| CEL-DEL-4 | Cell manufacturer, Delhi NCR | 1,196 | 0.116 | 0.503 | 0.027 | 0.122 |
+| OEM-KAR-2 | Vehicle maker (OEM), Karnataka | 1,534 | 0.116 | 0.611 | 0.025 | 0.121 |
+
+Findings:
+- **The AI assessment platform is the broker and spans the structural holes.** It has the highest betweenness (0.5704), PageRank and closeness, and the lowest Burt constraint (0.0392): its partners in different regions are not linked to each other, so it controls the flow between them.
+- **First life is regional, second life is national.** 5 communities are regional supply chains (OEMs, fleets, service centres). One community is the second-life market (assessors, repurposers and recyclers) drawn together across regions by the AI platform.
+- **No single actor is critical, but one layer is.** Without the AI platform, 100% of batteries can still reach a formal recycler, because the regional test labs take over. Without all 6 assessors (7% of actors), 0% can: the assessment layer is a cut set. Removing actors by betweenness reaches that point after about 15% of actors and collapses the formal route, while random failure declines gradually (89% still reach a recycler after 10% random removals).
+- **Leakage.** 15% of batteries go to informal collectors and never reach a recycler; their passports end there, which is exactly what a regulator would look for.
+
+![Ecosystem](figures/fig06_ecosystem.png)
+
+Limit: the numbers describe the simulated ecosystem, not measured Indian data. Their value is in showing what the passport network would reveal and which measures detect it.
+
 ## 7. Explainability
 
 Permutation importance, measured on the held-out cell in each leave-one-cell-out fold: shuffle one input and record how much the error rises.
@@ -165,7 +212,9 @@ Values are the rise in RMSE in SOH percentage points. Both models depend mainly 
 python dashboard/app.py                  website and API on http://127.0.0.1:8050
 python -m batterylife serve --port 8050  the same
 python -m batterylife db [--reset]       rebuild the database
-python -m pytest -q                      102 tests
+python -m batterylife ecosystem          simulate and analyse the ecosystem network
+python -m batterylife battery-report FILE  grade a laptop battery from its Windows battery report
+python -m pytest -q                      116 tests
 docker compose up --build                container (not built or tested in the development sandbox)
 ```
 

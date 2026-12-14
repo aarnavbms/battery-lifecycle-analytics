@@ -274,9 +274,57 @@ const APP = (() => {
       service_years: a.service_years, value: a.value, notes,
       series: { cycle: idx.map((i) => c[i]), soh: idx.map((i) => r4(soh[i])), soh_smooth: idx.map((i) => r4(smooth[i])), soh_est: null } };
   }
+  // Windows battery report (powercfg /batteryreport), read in the browser
+  function batteryReport(text, filename) {
+    const doc = new DOMParser().parseFromString(text, "text/html");
+    const mwh = (t) => { const m = /([\d][\d,.\s]*)\s*mWh/i.exec(t || ""); return m ? +m[1].replace(/[^\d]/g, "") : null; };
+    const cells = (tr) => [...tr.children].map((td) => td.textContent.replace(/\s+/g, " ").trim());
+    const info = {};
+    for (const tr of doc.querySelectorAll("tr")) {
+      const c = cells(tr);
+      if (c.length >= 2 && !(c[0].toUpperCase() in info)) info[c[0].toUpperCase()] = c[1];
+    }
+    const hist = [];
+    for (const t of doc.querySelectorAll("table")) {
+      const rows = [...t.querySelectorAll("tr")].map(cells), h = (rows[0] || []).map((x) => x.toUpperCase());
+      if (h.length >= 3 && h[0].startsWith("PERIOD") && h[1].includes("FULL CHARGE CAPACITY") && !/\bAT\b/.test(h[1])) {
+        for (const r of rows.slice(1)) {
+          const d = (r[0] || "").match(/\d{4}-\d{2}-\d{2}/g), f = mwh(r[1]), dc = mwh(r[2]);
+          if (d && f && dc) hist.push({ t: Date.parse(d.at(-1)), f, dc });
+        }
+        break;
+      }
+    }
+    const design = mwh(info["DESIGN CAPACITY"]) || (hist.at(-1) || {}).dc, full = mwh(info["FULL CHARGE CAPACITY"]) || (hist.at(-1) || {}).f;
+    if (!design || !full) throw new Error("This file is not a Windows battery report with design and full-charge capacity.");
+    if (!hist.length || hist.at(-1).f !== full) hist.push({ t: hist.length ? hist.at(-1).t : Date.now(), f: full, dc: design });
+    const cyc = +(info["CYCLE COUNT"] || "").replace(/[^\d]/g, "") || null, V = 11.4, span = Math.max(hist.at(-1).t - hist[0].t, 1);
+    let last = -1;
+    const rows = hist.map((x, i) => {
+      const c = Math.max(Math.round(cyc ? (cyc * (x.t - hist[0].t)) / span : i + 1), last + 1); last = c;
+      return { cycle: c, capacity_ah: x.f / 1000 / V, resistance_ohm: NaN };
+    });
+    const name = info["NAME"] || "Laptop battery", rated = design / 1000 / V;
+    const r = liteCell(name, rows, rated), now = full / design, half = 0.03;
+    if (!cyc) r.rul = {};
+    const left = r.rul.to_60 ? r.rul.to_60.cycles : null;
+    const a = assess({ soh: now, halfwidth: half, resistance_growth: null, cycles: left, cycles_lo: left });
+    Object.assign(r, { soh: r4(now), soh_lo: r4(now - half), soh_hi: r4(now + half), grade: a.grade, application: a.application,
+      confidence: a.confidence, recommendation: a.recommendation, reasons: a.reasons, grade_at_lower_bound: a.grade_at_lower_bound,
+      service_years: a.service_years, value: a.value, stage: now >= 0.8 ? "First life" : now >= 0.6 ? "Second-life window" : "End of life",
+      notes: [`Read from a Windows battery report: design ${design.toLocaleString()} mWh, now ${full.toLocaleString()} mWh, ${hist.length} history period(s).`,
+        cyc ? `${cyc} charge cycles reported; history periods are spread over them assuming even use.` : "No cycle count in the report, so the grade uses health only.",
+        "The laptop's own full-charge estimate can be off by a few percent, so the health range is ±3%.", ...r.notes], rank: 1 });
+    const grades = { A: 0, B: 0, C: 0, D: 0 }; grades[r.grade] = 1;
+    return { upload_id: "in your browser", filename, profile: "other", rated_capacity_ah: Math.round(rated * 100) / 100, batteries: 1, rows: rows.length,
+      grades, low_confidence: r.confidence === "low" ? 1 : 0, mean_soh: r.soh, results: [r], failed: [],
+      battery_report: { name, design_mwh: design, full_charge_mwh: full, cycle_count: cyc } };
+  }
   async function upload(form) {
     const file = form.get("file"), rated = +form.get("rated_capacity_ah");
     if (D.samples[file.name]) return clone(D.samples[file.name]);
+    if (file.size > 5 * 1024 * 1024) throw new Error("File is larger than 5 MB.");
+    if (/\.html?$/i.test(file.name)) return batteryReport(await file.text(), file.name);
     if (!(rated >= 0.01 && rated <= 1000)) throw new Error("Rated capacity must be between 0.01 and 1000 Ah.");
     if (file.size > 5 * 1024 * 1024) throw new Error("File is larger than 5 MB.");
     const lines = (await file.text()).split(/\r?\n/).filter((l) => l.trim() && !l.startsWith("#"));

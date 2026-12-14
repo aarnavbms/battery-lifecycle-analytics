@@ -52,7 +52,7 @@ python -m batterylife verify                         # check every passport
 python -m batterylife tamper-demo DBP-CALCE-CS2_36   # show tampering being caught
 python -m batterylife assess --soh 0.78 --soh-lo 0.74 --resistance 1.2 --cycles 250
 python -m batterylife passport DBP-NASA-B0005 --public
-python -m pytest -q                                  # run the 61 tests
+python -m pytest -q                                  # run the 116 tests
 python scripts\make_figures.py                       # regenerate report figures
 ```
 
@@ -93,3 +93,19 @@ Start the site as before (`python dashboard\app.py` or `run_dashboard.bat`). Ins
 | Models | The first chart under the error bars shows which signals each model depends on. |
 
 Demo passwords for API login are in `batterylife/service/demo_users.json`. To clear all uploads: `python -m batterylife db --reset`.
+
+## Version 1.2: a real battery and the ecosystem network
+
+**Grade your own laptop's battery (Windows).**
+1. Open Command Prompt and run `powercfg /batteryreport /output battery-report.html`. It saves the report in the current folder.
+2. In the dashboard, open Assess your data, click "Continue as Assessor", choose `battery-report.html` and click Assess file.
+3. You get the battery's health, a forecast, a second-life grade and a signed passport. Open the passport to show it verifies.
+
+Or from the command line: `python -m batterylife battery-report battery-report.html`.
+
+**Ecosystem network.** On the Network page, scroll to "The ecosystem at scale". Change the colour to Community, Role or Region, hover the circles, and use "Run simulation" with another number of batteries or seed to show the findings hold. To recompute the saved run and the report figure:
+
+```
+python -m batterylife ecosystem
+python scripts/make_ecosystem_figure.py
+```

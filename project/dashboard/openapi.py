@@ -77,8 +77,10 @@ def spec(version: str) -> dict:
                             "responses": _resp("Grade, application, confidence and value",
                                                {"grade": "B", "application": "Grid / home energy storage", "confidence": "low"}, 400)}},
         "/uploads": {
-            "post": {"tags": ["Uploads"], "summary": "Assess your own battery data (CSV)", "security": lock,
+            "post": {"tags": ["Uploads"], "summary": "Assess your own battery data (CSV or Windows battery report)", "security": lock,
                      "description": "One row per cycle. Needs `cycle` and `capacity_ah` (or the four charging signals). "
+                                    "A Windows battery report (`powercfg /batteryreport`, HTML) is also accepted; it "
+                                    "carries its own design capacity, so `rated_capacity_ah` is then optional. "
                                     "A `cell_id` column allows several batteries in one file; they come back ranked. "
                                     "Roles: assessor, admin.",
                      "requestBody": {"required": True, "content": {"multipart/form-data": {"schema": {
@@ -127,6 +129,12 @@ def spec(version: str) -> dict:
         "/network": {"get": {"tags": ["Analysis"], "summary": "Hand-off and process networks with centrality measures",
                              "parameters": [_p("include_uploads", "query", enum=["1"])],
                              "responses": _resp("Nodes, edges and measures")}},
+        "/network/ecosystem": {"get": {"tags": ["Analysis"],
+                             "summary": "Ecosystem-scale simulated network: communities, structural holes, resilience",
+                             "description": "Without parameters, returns the saved run (3,000 batteries, seed 7). "
+                                            "With batteries or seed, runs a fresh simulation (about one second).",
+                             "parameters": [_p("batteries", "query", "300-10000", "3000"), _p("seed", "query", "0-1000000", "7")],
+                             "responses": _resp("Nodes, edges, measures, communities, distribution, resilience", None, 400)}},
         "/explain": {"get": {"tags": ["Analysis"], "summary": "Which signals the SOH model relies on",
                              "responses": _resp("Permutation importance per dataset", None, 404)}},
         "/audit": {"get": {"tags": ["System"], "summary": "Audit log (regulator, admin)", "security": lock,

@@ -20,6 +20,12 @@ Built on real ageing data: **NASA PCoE** (4 cells) and **CALCE CS2** (4 cells), 
 
 **Live website:** https://aarnavbms.github.io/battery-lifecycle-analytics/
 
+## New in version 1.2
+- **Ecosystem-scale network analysis (simulated):** 81 actors in five regions, 3,000 batteries, 21,743 signed hand-offs. Louvain communities (modularity 0.469), strength distribution, Burt's structural holes, assortativity, and resilience to random failure versus targeted attack. The AI assessment platform is the broker; the assessment layer as a whole is the point of failure. `python -m batterylife ecosystem`; Network page; `GET /api/v1/network/ecosystem`.
+- **A real battery:** upload the battery report any Windows laptop writes (`powercfg /batteryreport /output battery-report.html`) on the Assess page. The laptop's battery gets a health figure, a forecast, a grade and a signed passport.
+
+![Ecosystem network](docs/figures/fig06_ecosystem.png)
+
 ## New in version 1.1: a software platform
 - **Database and REST API:** SQLite database with 10 tables and 23 documented endpoints under `/api/v1` (OpenAPI 3.0), with a try-it page.
 - **Roles:** 8 roles with password login and tokens. The public sees the public passport tier; each actor may sign only its own event types; a regulator reads the audit log.
@@ -47,7 +53,7 @@ Or double-click `run_dashboard.bat`. Results are included, so no training is nee
 ```
 python -m batterylife run        # re-train everything (about 5 min)
 python -m batterylife verify     # verify all passports
-python -m pytest -q              # 102 tests
+python -m pytest -q              # 116 tests
 ```
 
 ## Project layout

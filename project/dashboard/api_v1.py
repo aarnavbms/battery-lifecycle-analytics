@@ -15,7 +15,7 @@ from batterylife.lifecycle.sustainability import value
 from batterylife.passport import store
 from batterylife.passport.ledger import verify
 from batterylife.passport.schema import EVENT_TYPES, PUBLIC, REQUIRED_FIELDS, SECTIONS
-from batterylife.service import CTX, analysis, auth, db, explain, network, passport_pdf
+from batterylife.service import CTX, analysis, auth, db, ecosystem, explain, network, passport_pdf
 
 api = Blueprint("api_v1", __name__, url_prefix="/api/v1")
 VERSION = "1.1.0"
@@ -195,13 +195,16 @@ def upload_create():
     user = auth.require(g.user, "upload:create")
     f = request.files.get("file")
     if f is None or not f.filename:
-        raise ApiError(400, "bad_request", "Attach a CSV file in the form field 'file'.")
+        raise ApiError(400, "bad_request", "Attach a CSV file or a Windows battery report in the form field 'file'.")
+    raw = f.read()
     try:
         rated = float(request.form.get("rated_capacity_ah", ""))
     except ValueError:
-        raise ApiError(400, "bad_request", "Give 'rated_capacity_ah' as a number, for example 2.0.")
+        if not analysis.battery_report.looks_like_report(raw):
+            raise ApiError(400, "bad_request", "Give 'rated_capacity_ah' as a number, for example 2.0.")
+        rated = 0.0                          # a battery report carries its own design capacity
     issue = request.form.get("issue_passports", "true").lower() not in ("0", "false", "no")
-    out = analysis.analyse_upload(f.read(), f.filename, rated, request.form.get("profile", "other"), issue, user)
+    out = analysis.analyse_upload(raw, f.filename, rated, request.form.get("profile", "other"), issue, user)
     return jsonify(out), 201
 
 
@@ -330,6 +333,16 @@ def passport_append(pid):
 @api.get("/network")
 def network_view():
     return jsonify(network.build(g.conn, request.args.get("include_uploads") in ("1", "true")))
+
+
+@api.get("/network/ecosystem")
+def ecosystem_view():
+    """Ecosystem-scale simulated network. With batteries or seed, a fresh simulation is run (not saved)."""
+    if "batteries" in request.args or "seed" in request.args:
+        n = _int_arg("batteries", 3000, 300, 10000)
+        seed = _int_arg("seed", 7, 0, 10**6)
+        return jsonify(ecosystem.run(n, seed, save=False))
+    return jsonify(ecosystem.load())
 
 
 @api.get("/explain")

@@ -18,7 +18,7 @@
   if (UI.isStatic) $("upIssue").closest("label").hidden = true;
 
   async function run(file, rated, profile) {
-    if (!file) { msg.textContent = "Choose a CSV file first, or try a sample."; return; }
+    if (!file) { msg.textContent = "Choose a CSV file or a battery report first, or try a sample."; return; }
     const fd = new FormData();
     fd.append("file", file, file.name);
     fd.append("rated_capacity_ah", rated);
@@ -42,7 +42,7 @@
     try {
       const txt = UI.isStatic ? "" : await (await fetch(`samples/${b.dataset.sample}`)).text();
       $("upRated").value = b.dataset.rated; $("upProfile").value = b.dataset.profile;
-      run(new File([txt], b.dataset.sample, { type: "text/csv" }), b.dataset.rated, b.dataset.profile);
+      run(new File([txt], b.dataset.sample, { type: /\.html?$/.test(b.dataset.sample) ? "text/html" : "text/csv" }), b.dataset.rated, b.dataset.profile);
     } catch (e) { msg.textContent = "Could not load the sample file."; }
   }));
 
@@ -57,7 +57,10 @@
     const many = R.results.length > 1;
     $("upResult").hidden = false;
     $("upTitle").textContent = many ? `${R.batteries} batteries, ranked` : `Result for ${R.results[0].cell_id}`;
-    $("upSub").textContent = `${R.filename} · rated ${R.rated_capacity_ah} Ah · upload ${R.upload_id}`;
+    const B = R.battery_report;
+    $("upSub").textContent = B
+      ? `${R.filename} · Windows battery report · design ${UI.num(B.design_mwh)} mWh, now ${UI.num(B.full_charge_mwh)} mWh${B.cycle_count ? ` · ${UI.num(B.cycle_count)} cycles` : ""} · upload ${R.upload_id}`
+      : `${R.filename} · rated ${R.rated_capacity_ah} Ah · upload ${R.upload_id}`;
     const reuse = R.grades.A + R.grades.B + R.grades.C;
     $("upFigures").innerHTML = [
       [R.batteries, many ? "Batteries assessed" : "Battery assessed", `${UI.num(R.rows)} cycle rows`],
@@ -105,7 +108,9 @@
     const r = R.results.find((x) => x.cell_id === picked) || R.results[0];
     const s = r.series, col = UI.css("--s1");
     $("upCellTitle").textContent = `${r.cell_id}: health over its recorded life`;
-    $("upCellNote").textContent = r.soh_source === "measured"
+    $("upCellNote").textContent = R.battery_report
+      ? "Full-charge capacity over design capacity, from each period of the laptop's battery report. Dashed lines mark 80% and 60%."
+      : r.soh_source === "measured"
       ? "Dots are measured capacity over rated capacity; the line is the nine-cycle median. Dashed lines mark 80% and 60%."
       : "Health estimated by the AI model from charging signals. Dashed lines mark 80% and 60%.";
     const tr = [];

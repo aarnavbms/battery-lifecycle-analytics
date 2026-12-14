@@ -40,7 +40,68 @@
     <div class="panel"><h3>PageRank</h3><p class="prose">Importance from incoming hand-offs, weighted by how important the senders are.</p></div>
     <div class="panel"><h3>Density and reciprocity</h3><p class="prose">Density is the share of possible links that exist. Reciprocity is the share of links that also run the other way.</p></div>
   </div>
-  <p class="note" style="margin-top:14px">This network is small because the study has nine batteries and six registered actors. The method is the same at any scale: it is computed from the signed events with NetworkX, so new passports and actors extend it automatically.</p>
+  <p class="note" style="margin-top:14px">This network is small because the study has nine batteries and six registered actors. The method is the same at any scale: it is computed from the signed events with NetworkX, so new passports and actors extend it automatically. The section below runs it on a simulated ecosystem of 81 actors.</p>
+</section>
+
+<section class="section" id="eco">
+  <header><h2>The ecosystem at scale (simulated)</h2>
+    <p>Passport events for thousands of batteries moving between cell makers, vehicle makers, fleets, service centres, assessors, repurposers, recyclers and informal collectors in five regions. The same hand-off rule builds the network. Market shares and rates are assumptions, so read the results as what the passport would reveal, not as measured facts.</p></header>
+  <div class="figures f4" id="ecoFigures"></div>
+  <p class="callout good" id="ecoFinding" style="margin-top:16px"></p>
+  <form class="eco-controls" id="ecoForm" autocomplete="off">
+    <label for="ecoBatteries">Batteries <input type="number" id="ecoBatteries" min="300" max="10000" step="100" value="3000"></label>
+    <label for="ecoSeed">Random seed <input type="number" id="ecoSeed" min="0" max="1000000" step="1" value="7"></label>
+    <button class="primary" type="submit" id="ecoRun">Run simulation</button>
+    <span class="note" id="ecoMsg" role="status" aria-live="polite"></span>
+  </form>
+</section>
+
+<section class="section">
+  <header><h2>Communities and brokers</h2><p>Louvain community detection on the hand-off network. Circle size shows hand-offs handled (strength); hover a circle for its measures.</p></header>
+  <div class="grid g57">
+    <div class="panel"><h3>Ecosystem hand-off network</h3>
+      <div class="toolbar"><label class="field" for="ecoColour"><span class="row">Colour by</span>
+        <select id="ecoColour"><option value="community">Community</option><option value="role">Role</option><option value="region">Region</option></select></label></div>
+      <div id="ecoNet" class="chart net-lg" role="img" aria-label="Ecosystem hand-off network coloured by community"></div>
+      <div class="legend-row" id="ecoLegend"></div></div>
+    <div class="panel"><h3>Most central actors</h3>
+      <div class="table-wrap"><table class="compact">
+        <thead><tr><th>Actor</th><th class="num">Strength</th><th class="num">Betweenness</th><th class="num">Closeness</th><th class="num">PageRank</th><th class="num">Constraint</th></tr></thead>
+        <tbody id="ecoRows"></tbody></table></div>
+      <p class="note">Sorted by betweenness. Constraint is Burt's measure: low constraint means the actor spans structural holes between groups that are not otherwise connected.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid g2">
+    <div class="panel"><h3>Who handles the hand-offs</h3><p class="note">Share of actors with at least this many hand-offs (complementary cumulative distribution, log scales). A long, straight tail means a few actors handle most batteries.</p>
+      <div id="ecoDist" class="chart" role="img" aria-label="Strength distribution on log scales"></div><p class="note" id="ecoDistNote"></p></div>
+    <div class="panel"><h3>Resilience: can batteries still reach a formal recycler?</h3><p class="note">Share of batteries whose fleet still has a route through the remaining actors to a formal recycler, as actors are removed at random or by attack.</p>
+      <div id="ecoRes" class="chart" role="img" aria-label="Resilience curves"></div><p class="note" id="ecoResNote"></p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid g2">
+    <div class="panel"><h3>Communities found</h3>
+      <div class="table-wrap"><table class="compact">
+        <thead><tr><th>#</th><th class="num">Actors</th><th>Main region</th><th class="num">Inside</th><th>Roles</th></tr></thead>
+        <tbody id="ecoComms"></tbody></table></div>
+      <p class="note" id="ecoCommNote"></p></div>
+    <div class="panel"><h3>Who hands batteries to whom, by role</h3><p class="note">Hand-offs from the row role to the column role. Darker cells carry more batteries.</p>
+      <div id="ecoMix" class="chart tall" role="img" aria-label="Role mixing matrix"></div><p class="note" id="ecoMixNote"></p></div>
+  </div>
+</section>
+
+<section class="section">
+  <header><h2>How to read the ecosystem measures</h2></header>
+  <div class="grid g4">
+    <div class="panel"><h3>Modularity and NMI</h3><p class="prose">Modularity (0 to 1) says how much more hand-offs stay inside communities than chance would give; above 0.3 is clear structure. NMI compares the communities with the regions: 1 means they match exactly.</p></div>
+    <div class="panel"><h3>Structural holes</h3><p class="prose">Burt's constraint is low for an actor whose partners are not linked to each other. Such an actor controls the flow between groups and sees information others do not.</p></div>
+    <div class="panel"><h3>Assortativity</h3><p class="prose">Above 0, actors hand batteries to partners like themselves (homophily). Below 0, to partners unlike themselves, as a supply chain does by role.</p></div>
+    <div class="panel"><h3>Resilience</h3><p class="prose">A targeted attack removes the most central actors first. If the curve falls much faster than random failure, the system depends on a few actors and needs backups for them.</p></div>
+  </div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/network.js') }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/network.js') }}"></script><script src="{{ url_for('static', filename='js/ecosystem.js') }}"></script>{% endblock %}
